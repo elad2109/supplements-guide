@@ -1,0 +1,8 @@
+{
+  "name": "תוכנית תוספי תזונה ומדריך נטילה יומי",
+  "short_name": "תוספי תזונה",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120"
+}

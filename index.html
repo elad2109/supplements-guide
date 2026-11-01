@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <link rel="manifest" href="manifest.json">
+  <title>תוכנית תוספי תזונה וקנייה חכמה ב-iHerb</title>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-solid: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #e8f0fe;
+      --success: #065f46;
+      --success-soft: #dcfce7;
+      --warn: #92400e;
+      --warn-soft: #fef3c7;
+      --danger: #991b1b;
+      --danger-soft: #fee2e2;
+      --purple: #6b21a8;
+      --purple-soft: #f3e8ff;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --card: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-solid: #2563eb;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(59, 130, 246, 0.22);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.2);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.2);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.2);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(139, 92, 246, 0.22);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-block: 24px 64px;
+      padding-inline: 16px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin-inline: auto;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn,
+    .seg-btn,
+    .check-btn {
+      position: relative;
+      min-height: 44px;
+      min-width: 44px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn::after,
+    .seg-btn::after,
+    .check-btn::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .top-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-block-end: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.55rem;
+    }
+
+    .title-group p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding-block: 6px;
+      padding-inline: 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary-solid);
+      color: #ffffff;
+    }
+
+    .bluf-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-inline-start: 5px solid var(--primary-solid);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-block-end: 24px;
+    }
+
+    .bluf-banner h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .bluf-banner p {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-block-end: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-block-end: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-recommended {
+      border: 2px solid var(--success);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding-block: 4px;
+      padding-inline: 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .badge-green {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(6, 95, 70, 0.25);
+    }
+
+    .badge-blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(29, 78, 216, 0.22);
+    }
+
+    .badge-amber {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid rgba(146, 64, 14, 0.28);
+    }
+
+    .badge-red {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(153, 27, 27, 0.28);
+    }
+
+    .badge-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid rgba(107, 33, 168, 0.24);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary-solid);
+      color: #ffffff;
+      text-decoration: none;
+      padding-block: 10px;
+      padding-inline: 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      padding-block: 8px;
+      padding-inline: 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin: 28px 0 14px 0;
+      padding-block-end: 8px;
+      border-block-end: 2px solid var(--border);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-block-end: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .routine-slot {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-block-end: 10px;
+    }
+
+    .check-btn {
+      border: 2px solid var(--primary);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 700;
+      padding-inline: 10px;
+      flex-shrink: 0;
+    }
+
+    .check-btn[aria-pressed="true"] {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    ul.clean-list {
+      margin: 0;
+      padding-inline-start: 20px;
+    }
+
+    ul.clean-list li {
+      margin-block-end: 6px;
+    }
+  </style>
+
+<style id="mobileZoomStyles">
+  html {
+    font-size: 19px !important;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (max-width: 768px) {
+    html {
+      font-size: 20px !important;
+    }
+  }
+  p, li, td, th, span, div {
+    line-height: 1.62;
+  }
+  .cap-desc, .table-card td, .step-desc, .hero-sub {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+  }
+  #fontSizeControlBar button:hover {
+    filter: brightness(1.2);
+  }
+</style>
+
+</head>
+<body>
+
+<div id="fontSizeControlBar" style="position:fixed;bottom:20px;left:20px;z-index:999999;display:flex;align-items:center;gap:6px;background:#0f172a;border:2px solid #0284c7;padding:8px 14px;border-radius:30px;box-shadow:0 6px 24px rgba(0,0,0,0.5);direction:rtl;font-family:-apple-system,BlinkMacSystemFont,sans-serif;">
+  <span style="font-size:0.85rem;font-weight:800;color:#f8fafc;margin-left:4px;">🔍 גודל טקסט:</span>
+  <button type="button" onclick="changeZoom(-0.15)" style="background:#334155;border:1px solid #475569;color:#fff;padding:6px 12px;border-radius:18px;font-size:0.9rem;font-weight:800;cursor:pointer;">A- הקטן</button>
+  <button type="button" onclick="resetZoom()" style="background:#1e293b;border:1px solid #475569;color:#94a3b8;padding:6px 10px;border-radius:18px;font-size:0.8rem;font-weight:700;cursor:pointer;">איפוס</button>
+  <button type="button" onclick="changeZoom(0.15)" style="background:#0284c7;border:1px solid #38bdf8;color:#fff;padding:6px 14px;border-radius:18px;font-size:1.05rem;font-weight:900;cursor:pointer;">A+ הגדל</button>
+</div>
+
+<script id="mobileZoomScript">
+  let currentTextZoom = parseFloat(localStorage.getItem('user_mobile_zoom_level') || '1.15');
+  function applyTextZoom() {
+    const baseSize = window.innerWidth <= 768 ? 20 : 19;
+    document.documentElement.style.fontSize = (baseSize * currentTextZoom) + 'px';
+    try { localStorage.setItem('user_mobile_zoom_level', currentTextZoom.toFixed(2)); } catch(e) {}
+  }
+  function changeZoom(delta) {
+    currentTextZoom = Math.min(2.2, Math.max(0.85, currentTextZoom + delta));
+    applyTextZoom();
+  }
+  function resetZoom() {
+    currentTextZoom = 1.15;
+    applyTextZoom();
+  }
+  applyTextZoom();
+  window.addEventListener('resize', applyTextZoom);
+</script>
+
+  <div class="container">
+    <header class="top-header">
+      <div class="title-group">
+        <h1 data-he="💊 תוכנית תוספי תזונה וקנייה חכמה ב-iHerb" data-en="💊 Personal Supplement Plan & Smart iHerb Guide">💊 תוכנית תוספי תזונה וקנייה חכמה ב-iHerb</h1>
+        <p data-he="מותאם לבדיקות הדם (יוני 2026), מסתם דו-עלי בלב, בלטים בצוואר, סרטלין ופרופסיה" data-en="Tailored to June 2026 blood work, bicuspid aortic valve, cervical disc bulges, Sertraline & Finasteride">מותאם לבדיקות הדם (יוני 2026), מסתם דו-עלי בלב, בלטים בצוואר, סרטלין ופרופסיה</p>
+      </div>
+      <div class="controls-row">
+        <div class="seg-group" role="group" aria-label="בחירת שפה">
+          <button type="button" id="langBtnHe" class="seg-btn" aria-pressed="true" onclick="setLanguage('he')">
+            <span aria-hidden="true">🇮🇱</span> עברית
+          </button>
+          <button type="button" id="langBtnEn" class="seg-btn" aria-pressed="false" onclick="setLanguage('en')">
+            <span aria-hidden="true">🇬🇧</span> English
+          </button>
+        </div>
+        <div class="seg-group" role="group" aria-label="מצב תצוגה">
+          <button type="button" id="themeBtnLight" class="seg-btn" aria-pressed="true" onclick="setTheme('light')">
+            <span aria-hidden="true">☀️</span> <span data-he="יום" data-en="Day">יום</span>
+          </button>
+          <button type="button" id="themeBtnDark" class="seg-btn" aria-pressed="false" onclick="setTheme('dark')">
+            <span aria-hidden="true">🌙</span> <span data-he="לילה" data-en="Night">לילה</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="bluf-banner" aria-labelledby="blufHeading">
+      <h2 id="blufHeading" data-he="📌 שורה תחתונה: 4 תוספי ליבה בלבד ואיך לחסוך בהזמנה לקראת הביקור בישראל (13 עד 20 בנובמבר)" data-en="📌 Bottom Line: 4 Core Supplements Only & How to Save Ahead of Your Nov 13-20 Israel Trip">📌 שורה תחתונה: 4 תוספי ליבה בלבד ואיך לחסוך בהזמנה לקראת הביקור בישראל (13 עד 20 בנובמבר)</h2>
+      <p data-he="בגלל שאתה נמנע מדגים, בשר אדום, אגוזים וחלמונים, נוצר אצלך מחסור באומגה 3, אבץ ושומנים בריאים שמסביר את הטסטוסטרון הגבולי (9.4) וה-SHBG הגבוה (54.3). לגבי הרכישה לישראל: בגלל שמחיר 6 הקופסאות הגדולות יחד הוא 126.39$, הזמנה שלהן בחבילה אחת חוצה את רף ה-75$ ומקפיצה מס של 29.51$ (155.90$ סה״כ). פיצול ל-2 חבילות (70.59$ + 55.80$) מאפס את המס ל-0.00$, שומר על משלוח חינם, ובהזמנה דרך אפליקציית iHerb בנייד (20% Off Weekend Sale) מוריד את שתי החבילות יחד לכ-101$ בלבד (חיסכון של כ-55$)." data-en="Avoiding fish, red meat, nuts, and egg yolks explains the borderline testosterone (9.4) and high SHBG (54.3). Because all 6 large bottles total $126.39 on iHerb IL, putting them in one cart crosses the $75 limit and adds $29.51 in Duties & Taxes ($155.90 total). Splitting into 2 packages ($70.59 + $55.80) drops Duties & Taxes to $0.00 with free shipping, and ordering via the iHerb mobile app (20% Off Weekend Sale) brings both packages down to ~$101 total (saving ~$55).">בגלל שאתה נמנע מדגים, בשר אדום, אגוזים וחלמונים, נוצר אצלך מחסור באומגה 3, אבץ ושומנים בריאים שמסביר את הטסטוסטרון הגבולי (9.4) וה-SHBG הגבוה (54.3). לגבי הרכישה לישראל: בגלל שמחיר 6 הקופסאות הגדולות יחד הוא 126.39$, הזמנה שלהן בחבילה אחת חוצה את רף ה-75$ ומקפיצה מס של 29.51$ (155.90$ סה״כ). פיצול ל-2 חבילות (70.59$ + 55.80$) מאפס את המס ל-0.00$, שומר על משלוח חינם, ובהזמנה דרך אפליקציית iHerb בנייד (20% Off Weekend Sale) מוריד את שתי החבילות יחד לכ-101$ בלבד (חיסכון של כ-55$).</p>
+    </section>
+
+    <h2 class="section-title" data-he="⏰ 1. תמונת סדר היום והשבוע המלאה שלך (כדי שלא תתבלבל בשילוב עם התרופות)" data-en="⏰ 1. Your Full Daily & Weekly Schedule (Safe Spacing with Medications)">⏰ 1. תמונת סדר היום והשבוע המלאה שלך (כדי שלא תתבלבל בשילוב עם התרופות)</h2>
+    <div class="card card-recommended" style="margin-block-end: 24px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-block-end:8px;">
+        <span id="todayHighlightBadge" class="badge badge-green" data-he="📅 זיהוי אוטומטי של היום בשבוע" data-en="📅 Auto-Detected Today's Schedule">📅 זיהוי אוטומטי של היום בשבוע</span>
+        <button type="button" class="btn btn-outline" onclick="resetDailyRoutine()" data-he="🔄 איפוס סימונים ליום חדש" data-en="🔄 Reset Daily Checkmarks">🔄 איפוס סימונים ליום חדש</button>
+      </div>
+
+      <div class="routine-slot">
+        <button type="button" id="chkSlot0" class="check-btn" aria-pressed="false" onclick="toggleRoutine('chkSlot0')">✓</button>
+        <div>
+          <strong data-he="1. בוקר (כשקמים או עם ארוחת בוקר):" data-en="1. Morning (Upon Waking or With Breakfast):">1. בוקר (כשקמים או עם ארוחת בוקר):</strong>
+          <div data-he="תרופות קבועות (סרטלין 50 מ״ג + פרופסיה 1 מ״ג) + כוס מים גדולה או שייק (300 עד 400 מ״ל) עם כפית שטוחה קריאטין (5 גרם) + כף מדידה פפטידי קולגן (10 גרם, בתקופת ההכנה וההחלמה מהניתוח). ללא אספרסו." data-en="Regular meds (Sertraline 50mg + Finasteride 1mg) + large glass of water/shake (300-400ml) with 1 level tsp Creatine (5g) + 1 scoop Collagen Peptides (10g, during pre-op & recovery). No espresso.">תרופות קבועות (סרטלין 50 מ״ג + פרופסיה 1 מ״ג) + כוס מים גדולה או שייק (300 עד 400 מ״ל) עם כפית שטוחה קריאטין (5 גרם) + כף מדידה פפטידי קולגן (10 גרם, בתקופת ההכנה וההחלמה מהניתוח). ללא אספרסו.</div>
+        </div>
+      </div>
+
+      <div class="routine-slot">
+        <button type="button" id="chkSlot1" class="check-btn" aria-pressed="false" onclick="toggleRoutine('chkSlot1')">✓</button>
+        <div>
+          <strong data-he="2. ארוחת צהריים (חובה באמצע האוכל, הארוחה עם הביצה או שמן הזית):" data-en="2. Lunch (Must Take Mid-Meal Containing Egg Yolk or Olive Oil):">2. ארוחת צהריים (חובה באמצע האוכל, הארוחה עם הביצה או שמן הזית):</strong>
+          <div data-he="קבוע כל יום: 2 כמוסות אומגה 3 (NOW Ultra) + כמוסה 1 של אבץ-נחושת (Jarrow Zinc Balance) באמצע האוכל (לעולם לא על בטן ריקה כדי למנוע בחילה)." data-en="Every day: 2 Omega-3 softgels (NOW Ultra) + 1 Zinc Balance capsule (Jarrow) mid-meal (never on an empty stomach to prevent nausea).">קבוע כל יום: 2 כמוסות אומגה 3 (NOW Ultra) + כמוסה 1 של אבץ-נחושת (Jarrow Zinc Balance) באמצע האוכל (לעולם לא על בטן ריקה כדי למנוע בחילה).</div>
+          <div id="lunchDaySpecificNote" style="margin-block-start:4px; font-weight:700; color:var(--primary);" data-he="לסירוגין לפי היום בשבוע: בימים א׳, ג׳, ה׳, ש׳ מוסיפים כמוסה 1 של ויטמין D3+K2; בימים ב׳ ו-ה׳ מוסיפים טבליה 1 של יוד בבליעה + טבליית מציצה 1 של ויטמין B12 מתחת ללשון." data-en="By weekday: On Sun, Tue, Thu, Sat add 1 Vitamin D3+K2 capsule; on Mon & Thu add 1 Iodine tablet + 1 sublingual B12 lozenge under the tongue.">לסירוגין לפי היום בשבוע: בימים א׳, ג׳, ה׳, ש׳ מוסיפים כמוסה 1 של ויטמין D3+K2; בימים ב׳ ו-ה׳ מוסיפים טבליה 1 של יוד בבליעה + טבליית מציצה 1 של ויטמין B12 מתחת ללשון.</div>
+        </div>
+      </div>
+
+      <div class="routine-slot">
+        <button type="button" id="chkSlot2" class="check-btn" aria-pressed="false" onclick="toggleRoutine('chkSlot2')">✓</button>
+        <div>
+          <strong data-he="3. לפני ארוחת ערב (15 דקות לפני האוכל, במרווח של שעתיים מכל כדור אחר):" data-en="3. Before Dinner (15 min before eating, at least 2 hours apart from any pill):">3. לפני ארוחת ערב (15 דקות לפני האוכל, במרווח של שעתיים מכל כדור אחר):</strong>
+          <div data-he="כף שטוחה 1 (5 גרם) של סיבי פסיליום (NOW Psyllium) מעורבבת בכוס מים גדולה (300 מ״ל) ולשתות מיד לפני שזה מסמיך. סופח כולסטרול במעי ומוריד LDL." data-en="1 level tbsp (5g) Psyllium Husk mixed in a large glass of water (300ml), drink immediately. Binds cholesterol in the gut and lowers LDL.">כף שטוחה 1 (5 גרם) של סיבי פסיליום (NOW Psyllium) מעורבבת בכוס מים גדולה (300 מ״ל) ולשתות מיד לפני שזה מסמיך. סופח כולסטרול במעי ומוריד LDL.</div>
+        </div>
+      </div>
+
+      <div class="routine-slot">
+        <button type="button" id="chkSlot3" class="check-btn" aria-pressed="false" onclick="toggleRoutine('chkSlot3')">✓</button>
+        <div>
+          <strong data-he="4. חצי שעה לפני השינה (במרווח של שעתיים מהפסיליום של הערב):" data-en="4. 30 Minutes Before Bed (At least 2 hours after evening Psyllium):">4. חצי שעה לפני השינה (במרווח של שעתיים מהפסיליום של הערב):</strong>
+          <div data-he="2 טבליות של מגנזיום גליצינאט (NOW Magnesium Glycinate, סה״כ 200 מ״ג אלמנטלי) להרפיית שרירי הצוואר סביב הבלטים ושינה עמוקה." data-en="2 Magnesium Glycinate tablets (200mg elemental total) for neck muscle relaxation and sleep quality.">2 טבליות של מגנזיום גליצינאט (NOW Magnesium Glycinate, סה״כ 200 מ״ג אלמנטלי) להרפיית שרירי הצוואר סביב הבלטים ושינה עמוקה.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-block-end:0; margin-block-start:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th data-he="יום בשבוע" data-en="Weekday">יום בשבוע</th>
+              <th data-he="בוקר (עם מים רב)" data-en="Morning (With Water)">בוקר (עם מים רב)</th>
+              <th data-he="צהריים (באמצע אוכל)" data-en="Lunch (Mid-Meal)">צהריים (באמצע אוכל)</th>
+              <th data-he="15 דק׳ לפני ארוחת ערב" data-en="15m Before Dinner">15 דק׳ לפני ארוחת ערב</th>
+              <th data-he="חצי שעה לפני השינה" data-en="30m Before Bed">חצי שעה לפני השינה</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="dayRow0">
+              <td><strong data-he="ראשון" data-en="Sunday">ראשון</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
+              <td data-he="2 אומגה 3 + 1 אבץ + 1 ויטמין D3+K2" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2">2 אומגה 3 + 1 אבץ + <strong>1 ויטמין D3+K2</strong></td>
+              <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
+              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+            </tr>
+            <tr id="dayRow1">
+              <td><strong data-he="שני" data-en="Monday">שני</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
+              <td data-he="2 אומגה 3 + 1 אבץ + 1 יוד + 1 מציצת B12" data-en="2 Omega-3 + 1 Zinc + 1 Iodine + 1 B12">2 אומגה 3 + 1 אבץ + <strong>1 יוד + 1 מציצת B12</strong></td>
+              <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
+              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+            </tr>
+            <tr id="dayRow2">
+              <td><strong data-he="שלישי" data-en="Tuesday">שלישי</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
+              <td data-he="2 אומגה 3 + 1 אבץ + 1 ויטמין D3+K2" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2">2 אומגה 3 + 1 אבץ + <strong>1 ויטמין D3+K2</strong></td>
+              <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
+              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+            </tr>
+            <tr id="dayRow3">
+              <td><strong data-he="רביעי" data-en="Wednesday">רביעי</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
+              <td data-he="2 אומגה 3 + 1 אבץ (יום מנוחה מ-D3, יוד ו-B12)" data-en="2 Omega-3 + 1 Zinc">2 אומגה 3 + 1 אבץ (ללא D3, יוד ו-B12)</td>
+              <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
+              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+            </tr>
+            <tr id="dayRow4">
+              <td><strong data-he="חמישי" data-en="Thursday">חמישי</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
+              <td data-he="2 אומגה 3 + 1 אבץ + 1 D3+K2 + 1 יוד + 1 B12" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2 + 1 Iodine + 1 B12">2 אומגה 3 + 1 אבץ + <strong>1 D3+K2 + 1 יוד + 1 B12</strong></td>
+              <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
+              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+            </tr>
+            <tr id="dayRow5">
+              <td><strong data-he="שישי" data-en="Friday">שישי</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
+              <td data-he="2 אומגה 3 + 1 אבץ (יום מנוחה מ-D3, יוד ו-B12)" data-en="2 Omega-3 + 1 Zinc">2 אומגה 3 + 1 אבץ (ללא D3, יוד ו-B12)</td>
+              <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
+              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+            </tr>
+            <tr id="dayRow6">
+              <td><strong data-he="שבת" data-en="Saturday">שבת</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
+              <td data-he="2 אומגה 3 + 1 אבץ + 1 ויטמין D3+K2" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2">2 אומגה 3 + 1 אבץ + <strong>1 ויטמין D3+K2</strong></td>
+              <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
+              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-he="🛡️ 1ב. מדריך נטילה מלא ובטיחות מול המזון שלך (מתי, כמה, אוכל מול בטן ריקה, והאם יש סכנת עודף)" data-en="🛡️ 1B. Complete Intake & Food-Overlap Safety Guide (When, How Much, Food Rules & Overdose Check)">🛡️ 1ב. מדריך נטילה מלא ובטיחות מול המזון שלך (מתי, כמה, אוכל מול בטן ריקה, והאם יש סכנת עודף)</h2>
+    <div class="grid-3" style="margin-block-end: 18px;">
+      <div class="card">
+        <span class="badge badge-green" data-he="בדיקת חפיפה עם המזון שלך" data-en="Diet Overlap Audit">בדיקת חפיפה עם המזון שלך</span>
+        <h3 data-he="אפס סכנת עודף מול התזונה היומית שלך" data-en="Zero Overdose Risk Alongside Your Diet">אפס סכנת עודף מול התזונה היומית שלך</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="התזונה שלך (חזה עוף, ביצה אחת, יוגורט ופלפל אדום, ללא דגים, בקר או אגוזים) מכילה 0% אומגה 3, מעט מאוד אבץ ו-B12, וכמעט אפס גליצין והידרוקסיפרולין (שנמצאים בעור וסחוס). אפילו 90 מ״ג ויטמין C שבתוך אבקת הקולגן יחד עם גמבה שלמה מגיעים לכ-250 מ״ג ביום בלבד, הרחק מתחת לתקרה הבטוחה (2,000 מ״ג)." data-en="Your diet (chicken breast, 1 egg, yogurt, red pepper; zero fish, beef, or nuts) has 0% EPA/DHA Omega-3, very little Zinc and B12, and minimal collagen amino acids. Even the 90mg Vitamin C inside CollagenUP plus a whole bell pepper totals ~250mg/day, well below the 2,000mg upper limit.">התזונה שלך (חזה עוף, ביצה אחת, יוגורט ופלפל אדום, ללא דגים, בקר או אגוזים) מכילה 0% אומגה 3, מעט מאוד אבץ ו-B12, וכמעט אפס גליצין והידרוקסיפרולין (שנמצאים בעור וסחוס). אפילו 90 מ״ג ויטמין C שבתוך אבקת הקולגן יחד עם גמבה שלמה מגיעים לכ-250 מ״ג ביום בלבד, הרחק מתחת לתקרה הבטוחה (2,000 מ״ג).</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber" data-he="3 כללי ברזל למניעת תופעות לוואי" data-en="3 Golden Rules to Avoid Side Effects">3 כללי ברזל למניעת תופעות לוואי</span>
+        <h3 data-he="מה חייב אוכל ומה חייב בטן ריקה והפרדה" data-en="What Requires Food vs. Empty Stomach">מה חייב אוכל ומה חייב בטן ריקה והפרדה</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="1. אבץ, אומגה 3 ו-D3+K2: חובה באמצע ארוחת הצהריים (אבץ על בטן ריקה גורם לבחילה תוך 15 דקות, ו-D3 ואומגה 3 חייבים שומן כדי להיספג). 2. פסיליום: חובה 300 מ״ל מים ומרווח של שעתיים מכל כדור (אחרת הוא סופח את התרופות והתוספים). 3. ברומלין (אחרי ניתוח): חובה על בטן ריקה בין ארוחות." data-en="1. Zinc, Omega-3 & D3+K2: Always mid-lunch (Zinc on an empty stomach causes immediate nausea; D3 & Omega-3 need fat to absorb). 2. Psyllium: Always with 300ml water and 2 hours apart from any pill. 3. Bromelain (post-op): Must be on an empty stomach between meals.">1. אבץ, אומגה 3 ו-D3+K2: חובה באמצע ארוחת הצהריים (אבץ על בטן ריקה גורם לבחילה תוך 15 דקות, ו-D3 ואומגה 3 חייבים שומן כדי להיספג). 2. פסיליום: חובה 300 מ״ל מים ומרווח של שעתיים מכל כדור (אחרת הוא סופח את התרופות והתוספים). 3. ברומלין (אחרי ניתוח): חובה על בטן ריקה בין ארוחות.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-purple" data-he="דגש לבדיקות דם ולניתוח" data-en="Lab & Surgery Guardrails">דגש לבדיקות דם ולניתוח</span>
+        <h3 data-he="קריאטינין בבדיקות דם, אומגה 3 וברזל" data-en="Creatinine on Labs, Omega-3 & Iron">קריאטינין בבדיקות דם, אומגה 3 וברזל</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="קריאטין מעלה באופן טבעי את מדד ה-Creatinine בבדיקת דם רגילה (זהו תוצר פירוק נורמלי של התוסף ולא פגיעה בכליות) וסופח כ-1 ק״ג מים לתוך השריר. אומגה 3 חובה להפסיק 14 יום לפני שאיבת השומן למניעת שטפי דם. ברזל לוקחים אך ורק 30 יום אחרי הניתוח ולא בשגרה השנתית." data-en="Creatine naturally elevates serum Creatinine on standard lab tests (benign breakdown product, not kidney injury) and draws ~1kg water into muscle cells. Stop Omega-3 strictly 14 days before liposuction. Take Iron only for 30 days post-surgery, never year-round.">קריאטין מעלה באופן טבעי את מדד ה-Creatinine בבדיקת דם רגילה (זהו תוצר פירוק נורמלי של התוסף ולא פגיעה בכליות) וסופח כ-1 ק״ג מים לתוך השריר. אומגה 3 חובה להפסיק 14 יום לפני שאיבת השומן למניעת שטפי דם. ברזל לוקחים אך ורק 30 יום אחרי הניתוח ולא בשגרה השנתית.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-he="התוסף והכמות המדויקת" data-en="Supplement & Exact Dose">התוסף והכמות המדויקת</th>
+            <th data-he="מתי ואיך לקחת (אוכל / מים)" data-en="When & How to Take">מתי ואיך לקחת (אוכל / מים)</th>
+            <th data-he="מה ההשפעה בגוף" data-en="Effect in the Body">מה ההשפעה בגוף</th>
+            <th data-he="חפיפה עם המזון שלך, סכנת עודף ותופעות לוואי" data-en="Food Overlap, Overdose Risk & Side Effects">חפיפה עם המזון שלך, סכנת עודף ותופעות לוואי</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>קריאטין מונוהידראט (NOW)</strong><br><span data-he="כפית שטוחה אחת (5 גרם) כל יום" data-en="1 level tsp (5g) daily">כפית שטוחה אחת (5 גרם) כל יום</span></td>
+            <td data-he="בבוקר, מעורבב בכוס מים גדולה (300 מ״ל) או בשייק (אפשר יחד עם הקולגן). להוסיף כוס מים נוספת במהלך היום." data-en="Morning, mixed in 300ml water or shake (can mix with Collagen). Drink an extra glass of water daily.">בבוקר, מעורבב בכוס מים גדולה (300 מ״ל) או בשייק (אפשר יחד עם הקולגן). להוסיף כוס מים נוספת במהלך היום.</td>
+            <td data-he="מגדיל מאגרי אנרגיה (ATP) במוח ובשריר: משפר חדות קוגניטיבית וזיכרון עבודה (תחליף נקי לקפה ללא קפיצות לחץ דם) ומשמר מסת שריר." data-en="Boosts brain & muscle ATP energy stores: supports cognitive sharpness (clean coffee replacement without BP spikes) and preserves muscle.">מגדיל מאגרי אנרגיה (ATP) במוח ובשריר: משפר חדות קוגניטיבית וזיכרון עבודה (תחליף נקי לקפה ללא קפיצות לחץ דם) ומשמר מסת שריר.</td>
+            <td data-he="בחזה עוף יש כ-1 גרם קריאטין; יחד עם 5 גרם תוסף השריר מגיע לרוויה והעודף מופרש בשתן ללא סכנה. תופעת לוואי: מעלה קלות משקל נוזלים בתוך השריר (1 ק״ג) ומעלה מדד Creatinine בבדיקת דם." data-en="Chicken breast gives ~1g; excess beyond muscle saturation is harmlessly excreted in urine. Side effect: +1kg intramuscular water and benign rise in lab Creatinine.">בחזה עוף יש כ-1 גרם קריאטין; יחד עם 5 גרם תוסף השריר מגיע לרוויה והעודף מופרש בשתן ללא סכנה. תופעת לוואי: מעלה קלות משקל נוזלים בתוך השריר (1 ק״ג) ומעלה מדד Creatinine בבדיקת דם.</td>
+          </tr>
+          <tr>
+            <td><strong>פפטידים של קולגן (CGN CollagenUP)</strong><br><span data-he="כף מדידה אחת (10 גרם) כל יום" data-en="1 scoop (10g) daily">כף מדידה אחת (10 גרם) כל יום</span></td>
+            <td data-he="בבוקר בכוס מים או שייק (נספג מצוין עם או בלי אוכל). מתחילים 10 עד 12 שבועות לפני הניתוח וממשיכים חודשיים אחריו." data-en="Morning in water or shake (absorbs well with or without food). Start 10-12 weeks pre-op through 2 months post-op.">בבוקר בכוס מים או שייק (נספג מצוין עם או בלי אוכל). מתחילים 10 עד 12 שבועות לפני הניתוח וממשיכים חודשיים אחריו.</td>
+            <td data-he="מספק גליצין, פרולין והידרוקסיפרולין + 90 מ״ג ויטמין C ו-60 מ״ג חומצה היאלורונית לעיבוי שכבת הדרמיס והידוק העור למניעת רפיון אחרי שאיבה." data-en="Supplies glycine, proline & hydroxyproline + 90mg Vitamin C and 60mg Hyaluronic Acid to thicken the dermis and tighten skin after lipo.">מספק גליצין, פרולין והידרוקסיפרולין + 90 מ״ג ויטמין C ו-60 מ״ג חומצה היאלורונית לעיבוי שכבת הדרמיס והידוק העור למניעת רפיון אחרי שאיבה.</td>
+            <td data-he="חזה עוף עני מאוד בחומצות האמינו של קולגן (שנמצאות בעור וסחוס). ה-90 מ״ג ויטמין C שבקולגן יחד עם גמבה מהמזון בטוחים לחלוטין (250 מ״ג מתוך רף של 2,000 מ״ג). לא לעבור כף אחת ביום ולשתות מים." data-en="Chicken breast lacks collagen amino acids. The 90mg Vitamin C plus dietary bell peppers (~250mg total) is far below the 2,000mg upper limit. Stick to 1 scoop/day with water.">חזה עוף עני מאוד בחומצות האמינו של קולגן (שנמצאות בעור וסחוס). ה-90 מ״ג ויטמין C שבקולגן יחד עם גמבה מהמזון בטוחים לחלוטין (250 מ״ג מתוך רף של 2,000 מ״ג). לא לעבור כף אחת ביום ולשתות מים.</td>
+          </tr>
+          <tr>
+            <td><strong>אומגה 3 מרוכזת (NOW Ultra Omega-3)</strong><br><span data-he="2 כמוסות כל יום (1,000 EPA + 500 DHA)" data-en="2 softgels daily (1,000 EPA + 500 DHA)">2 כמוסות כל יום (1,000 EPA + 500 DHA)</span></td>
+            <td data-he="חובה באמצע ארוחת הצהריים (השומן מהביצה/שמן הזית מכפיל פי 3 את הספיגה ומונע גרעפסים). חובה להפסיק 14 יום לפני ניתוח." data-en="Must take mid-lunch with dietary fat (triples absorption and prevents fishy aftertaste). Stop 14 days before surgery.">חובה באמצע ארוחת הצהריים (השומן מהביצה/שמן הזית מכפיל פי 3 את הספיגה ומונע גרעפסים). חובה להפסיק 14 יום לפני ניתוח.</td>
+            <td data-he="הגנה על כלי הדם והמסתם הדו-עלי בלב, איזון שומנים בדם והפחתת דלקתיות סביב הבלטים בצוואר." data-en="Protects blood vessels and bicuspid aortic valve, balances lipids, and reduces cervical disc inflammation.">הגנה על כלי הדם והמסתם הדו-עלי בלב, איזון שומנים בדם והפחתת דלקתיות סביב הבלטים בצוואר.</td>
+            <td data-he="0% חפיפה עם המזון שלך (אינך אוכל דגים כלל). הרף הבטוח הוא עד 3,000 עד 5,000 מ״ג ביום, כך ש-1,500 מ״ג בטוח לחלוטין. מדלל דם קל ולכן מפסיקים שבועיים לפני שאיבת שומן." data-en="0% overlap with your diet (zero fish intake). 1,500mg EPA+DHA is well within the 3,000-5,000mg safe upper limit. Mild blood thinner, so pause 2 weeks pre-op.">0% חפיפה עם המזון שלך (אינך אוכל דגים כלל). הרף הבטוח הוא עד 3,000 עד 5,000 מ״ג ביום, כך ש-1,500 מ״ג בטוח לחלוטין. מדלל דם קל ולכן מפסיקים שבועיים לפני שאיבת שומן.</td>
+          </tr>
+          <tr>
+            <td><strong>אבץ + נחושת (Jarrow Zinc Balance)</strong><br><span data-he="כמוסה אחת כל יום (15 מ״ג אבץ + 1 מ״ג נחושת)" data-en="1 capsule daily (15mg Zinc + 1mg Copper)">כמוסה אחת כל יום (15 מ״ג אבץ + 1 מ״ג נחושת)</span></td>
+            <td data-he="חובה באמצע ארוחת הצהריים על קיבה מלאה. לעולם לא לקחת על בטן ריקה." data-en="Strictly mid-lunch on a full stomach. Never take on an empty stomach.">חובה באמצע ארוחת הצהריים על קיבה מלאה. לעולם לא לקחת על בטן ריקה.</td>
+            <td data-he="תמיכה בייצור טסטוסטרון חופשי (שהיה גבולי בבדיקות), מערכת החיסון וריפוי רקמות ועור." data-en="Supports free testosterone production, immune function, and skin/tissue healing.">תמיכה בייצור טסטוסטרון חופשי (שהיה גבולי בבדיקות), מערכת החיסון וריפוי רקמות ועור.</td>
+            <td data-he="חזה עוף מספק רק כ-3 מ״ג אבץ ביום; יחד עם הכמוסה תגיע ל-18 מ״ג (הרף העליון הבטוח הוא 40 מ״ג, והנחושת המובנית מונעת חוסר נחושת). תופעת לוואי יחידה: בחילה חדה אם נלקח בלי אוכל." data-en="Chicken breast gives only ~3mg/day; total 18mg is well below the 40mg upper limit, and built-in copper prevents copper depletion. Causes nausea only if taken without food.">חזה עוף מספק רק כ-3 מ״ג אבץ ביום; יחד עם הכמוסה תגיע ל-18 מ״ג (הרף העליון הבטוח הוא 40 מ״ג, והנחושת המובנית מונעת חוסר נחושת). תופעת לוואי יחידה: בחילה חדה אם נלקח בלי אוכל.</td>
+          </tr>
+          <tr>
+            <td><strong>ויטמין D3 (5,000 IU) + K2 (MK-7)</strong><br><span data-he="כמוסה אחת כל יומיים (ימים א׳, ג׳, ה׳, ש׳)" data-en="1 capsule every other day (Sun, Tue, Thu, Sat)">כמוסה אחת כל יומיים (ימים א׳, ג׳, ה׳, ש׳)</span></td>
+            <td data-he="באמצע ארוחת הצהריים (ויטמינים מסיסי שומן שחייבים את השומן מהביצה או שמן הזית כדי להיספג לדם)." data-en="Mid-lunch with dietary fat (fat-soluble vitamins require fat from egg yolk or olive oil for absorption).">באמצע ארוחת הצהריים (ויטמינים מסיסי שומן שחייבים את השומן מהביצה או שמן הזית כדי להיספג לדם).</td>
+            <td data-he="מתקן את הוויטמין D הנמוך (54.2) בחורף של דבלין, ורכיב ה-K2 מנתב את הסידן לעצמות ומונע הסתיידות במסתם הלב ובעורקים." data-en="Corrects low Vitamin D (54.2) in Dublin winter, while K2 directs calcium into bones and away from heart valve tissue.">מתקן את הוויטמין D הנמוך (54.2) בחורף של דבלין, ורכיב ה-K2 מנתב את הסידן לעצמות ומונע הסתיידות במסתם הלב ובעורקים.</td>
+            <td data-he="במזון שלך יש פחות מ-50 IU ליום. נטילה כל יומיים שווה ל-2,500 IU בממוצע ליום (מתחת לרף העליון של 4,000 IU ליום), ולכן מונעת לחלוטין סכנת עודף סידן." data-en="Diet provides <50 IU/day. Taking 5,000 IU every other day averages 2,500 IU/day (safely under the 4,000 IU daily upper limit), preventing hypercalcemia.">במזון שלך יש פחות מ-50 IU ליום. נטילה כל יומיים שווה ל-2,500 IU בממוצע ליום (מתחת לרף העליון של 4,000 IU ליום), ולכן מונעת לחלוטין סכנת עודף סידן.</td>
+          </tr>
+          <tr>
+            <td><strong>יוד (NOW Potassium Plus Iodine 225mcg)</strong><br><span data-he="טבליה אחת פעמיים בשבוע בלבד (שני וחמישי)" data-en="1 tablet twice a week only (Mon & Thu)">טבליה אחת פעמיים בשבוע בלבד (שני וחמישי)</span></td>
+            <td data-he="בצהריים עם האוכל בימי שני וחמישי בלבד." data-en="At lunch with food on Mondays and Thursdays only.">בצהריים עם האוכל בימי שני וחמישי בלבד.</td>
+            <td data-he="שמירה על תפקוד בלוטת התריס וחילוף החומרים ללא צורך במלח מיוד או בדגים." data-en="Maintains thyroid hormone synthesis and metabolism without iodized salt or fish.">שמירה על תפקוד בלוטת התריס וחילוף החומרים ללא צורך במלח מיוד או בדגים.</td>
+            <td data-he="הביצה והיוגורט שלך נותנים כ-60 מק״ג ביום, ופעמיים בשבוע מהתוסף מוסיפים עוד כ-65 מק״ג בממוצע ליום (= 125 מק״ג, קרוב ליעד של 150 מק״ג והרחק מרף העודף של 1,100 מק״ג). לא לקחת כל יום." data-en="Egg and yogurt provide ~60mcg/day; 2 tablets/week add ~65mcg/day (~125mcg total, matching the 150mcg target and far below the 1,100mcg limit). Do not take daily.">הביצה והיוגורט שלך נותנים כ-60 מק״ג ביום, ופעמיים בשבוע מהתוסף מוסיפים עוד כ-65 מק״ג בממוצע ליום (= 125 מק״ג, קרוב ליעד של 150 מק״ג והרחק מרף העודף של 1,100 מק״ג). לא לקחת כל יום.</td>
+          </tr>
+          <tr>
+            <td><strong>ויטמין B12 (Jarrow Methyl B-12 1000mcg)</strong><br><span data-he="טבליית מציצה אחת פעמיים בשבוע (שני וחמישי)" data-en="1 sublingual lozenge twice a week (Mon & Thu)">טבליית מציצה אחת פעמיים בשבוע (שני וחמישי)</span></td>
+            <td data-he="מציצה מתחת ללשון עד להמסה מלאה (דקה אחת) בימי שני וחמישי בצהריים." data-en="Dissolve under the tongue for 1 minute on Mondays and Thursdays at lunch.">מציצה מתחת ללשון עד להמסה מלאה (דקה אחת) בימי שני וחמישי בצהריים.</td>
+            <td data-he="משלים את הפער התזונתי של תזונת חזה עוף בלבד (בשר לבן דל מאוד ב-B12), תומך במערכת העצבים ובייצור כדוריות דם אדומות." data-en="Covers the B12 gap of a chicken-breast-only diet, supporting nerve function and red blood cell production.">משלים את הפער התזונתי של תזונת חזה עוף בלבד (בשר לבן דל מאוד ב-B12), תומך במערכת העצבים ובייצור כדוריות דם אדומות.</td>
+            <td data-he="לוויטמין B12 אין רף עליון רעיל כי הוא מסיס במים ורק כ-1% עד 2% נספג והשאר מופרש בשתן. מינון של פעמיים בשבוע מונע עומס כדורים ומונע פצעונים שעלולים להופיע בנטילה יומית." data-en="Water-soluble with no toxic upper limit (excess is excreted in urine). Twice-weekly dosing avoids daily pill fatigue and prevents B12 skin breakouts.">לוויטמין B12 אין רף עליון רעיל כי הוא מסיס במים ורק כ-1% עד 2% נספג והשאר מופרש בשתן. מינון של פעמיים בשבוע מונע עומס כדורים ומונע פצעונים שעלולים להופיע בנטילה יומית.</td>
+          </tr>
+          <tr>
+            <td><strong>סיבי פסיליום (NOW Whole Psyllium Husks)</strong><br><span data-he="כף שטוחה אחת (5 גרם) כל יום" data-en="1 level tbsp (5g) daily">כף שטוחה אחת (5 גרם) כל יום</span></td>
+            <td data-he="15 דקות לפני ארוחת הערב, לערבב ב-300 מ״ל מים ולשתות מיד. חובה להפריד שעתיים לפחות מכל תרופה ומכל כדור אחר." data-en="15 min before dinner in 300ml water, drink immediately. Must space at least 2 hours from all meds and pills.">15 דקות לפני ארוחת הערב, לערבב ב-300 מ״ל מים ולשתות מיד. חובה להפריד שעתיים לפחות מכל תרופה ומכל כדור אחר.</td>
+            <td data-he="סופח חומצות מרה וכולסטרול במעי ומוריד את ה-LDL הגבוה שלך (3.8) ב-10% עד 15% באופן מכני וטבעי." data-en="Mechanically binds bile acids and cholesterol in the gut, lowering your LDL (3.8) by 10%-15%.">סופח חומצות מרה וכולסטרול במעי ומוריד את ה-LDL הגבוה שלך (3.8) ב-10% עד 15% באופן מכני וטבעי.</td>
+            <td data-he="אינו נספג לדם כלל ולכן אפס סכנת רעילות. תופעת לוואי אם לא שותים מספיק מים: נפיחות או עצירות, וחסימת ספיגה של כדורים אם נלקח צמוד אליהם." data-en="Not absorbed into the bloodstream (zero systemic toxicity). Requires plenty of water to prevent bloating, and 2-hour spacing so it does not trap pills.">אינו נספג לדם כלל ולכן אפס סכנת רעילות. תופעת לוואי אם לא שותים מספיק מים: נפיחות או עצירות, וחסימת ספיגה של כדורים אם נלקח צמוד אליהם.</td>
+          </tr>
+          <tr>
+            <td><strong>מגנזיום גליצינאט (NOW 200mg)</strong><br><span data-he="2 טבליות כל ערב (200 מ״ג מגנזיום אלמנטלי)" data-en="2 tablets nightly (200mg elemental Magnesium)">2 טבליות כל ערב (200 מ״ג מגנזיום אלמנטלי)</span></td>
+            <td data-he="חצי שעה לפני השינה עם מים (במרווח של שעתיים לפחות מהפסיליום של לפני ארוחת הערב)." data-en="30 minutes before bed with water (at least 2 hours after evening Psyllium).">חצי שעה לפני השינה עם מים (במרווח של שעתיים לפחות מהפסיליום של לפני ארוחת הערב).</td>
+            <td data-he="מרפה מתח שרירי בצוואר סביב הבלטים (C5-C7), מעמיק את השינה ותומך בקצב לב יציב ולחץ דם רגוע." data-en="Relaxes neck muscles around cervical disc bulges, deepens sleep, and supports steady heart rhythm and blood pressure.">מרפה מתח שרירי בצוואר סביב הבלטים (C5-C7), מעמיק את השינה ותומך בקצב לב יציב ולחץ דם רגוע.</td>
+            <td data-he="מגנזיום מהמזון אינו נספר ברף העליון (שהוא 350 מ״ג מתוספים בלבד), כך ש-200 מ״ג הוא מינון בטוח מאוד. צורת הגליצינאט אינה גורמת לשלשול (אם הקיבה רגישה, יורדים לטבליה 1)." data-en="Dietary magnesium does not count toward the 350mg supplemental limit, so 200mg is completely safe. Glycinate form is gentle on the stomach.">מגנזיום מהמזון אינו נספר ברף העליון (שהוא 350 מ״ג מתוספים בלבד), כך ש-200 מ״ג הוא מינון בטוח מאוד. צורת הגליצינאט אינה גורמת לשלשול (אם הקיבה רגישה, יורדים לטבליה 1).</td>
+          </tr>
+          <tr>
+            <td><strong>ערכת ניתוח ינואר בלבד: ברומלין + ארניקה + ברזל</strong><br><span data-he="קצוב ל-7 עד 30 יום סביב הניתוח בלבד" data-en="Strictly 7-30 days around January surgery">קצוב ל-7 עד 30 יום סביב הניתוח בלבד</span></td>
+            <td data-he="ברומלין (500 מ״ג פעמיים ביום ל-14 יום אחרי ניתוח): חובה על בטן ריקה בין ארוחות. ארניקה 30C: מתחת ללשון 3 ימים לפני ושבוע אחרי. ברזל עדין: כמוסה 1 ביום עם ארוחה ל-30 יום אחרי הניתוח בלבד." data-en="Bromelain (2x/day for 14d post-op): strictly on an empty stomach between meals. Arnica 30C: sublingual 3d pre-op to 7d post-op. Gentle Iron: 1 cap daily with food for 30d post-op only.">ברומלין (500 מ״ג פעמיים ביום ל-14 יום אחרי ניתוח): חובה על בטן ריקה בין ארוחות. ארניקה 30C: מתחת ללשון 3 ימים לפני ושבוע אחרי. ברזל עדין: כמוסה 1 ביום עם ארוחה ל-30 יום אחרי הניתוח בלבד.</td>
+            <td data-he="ברומלין מפרק בצקות ונוזלים כלואים מתחת לחגורת הלחץ; ארניקה מצמצמת שטפי דם; ברזל מחזיר המוגלובין שאבד בנוזל השאיבה." data-en="Bromelain clears trapped post-op swelling; Arnica reduces bruising; Iron restores hemoglobin lost during liposuction.">ברומלין מפרק בצקות ונוזלים כלואים מתחת לחגורת הלחץ; ארניקה מצמצמת שטפי דם; ברזל מחזיר המוגלובין שאבד בנוזל השאיבה.</td>
+            <td data-he="חשוב: אם לוקחים ברומלין עם אוכל הוא מתבזבז ככדור עיכול במקום להוריד בצקת, ואסור לקחת אותו לפני הניתוח. ברזל אסור לקחת בשגרה השנתית (הפריטין שלך 60.1 תקין, ועודף ברזל מצטבר בגוף)." data-en="Taking Bromelain with food wastes it on digestion instead of swelling, and do not take it pre-op. Never take Iron year-round (your baseline Ferritin 60.1 is optimal).">חשוב: אם לוקחים ברומלין עם אוכל הוא מתבזבז ככדור עיכול במקום להוריד בצקת, ואסור לקחת אותו לפני הניתוח. ברזל אסור לקחת בשגרה השנתית (הפריטין שלך 60.1 תקין, ועודף ברזל מצטבר בגוף).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title" data-he="🛒 2. הפיצול המנצח ל-2 חבילות לישראל (שומר על קופסת ה-180 אומגה 3 ב-28.20€ ומאפס מס ל-0.00€)" data-en="🛒 2. Winning 2-Package Split to Israel (Keeps 180-Count Omega-3 at €28.20 with €0.00 Tax)">🛒 2. הפיצול המנצח ל-2 חבילות לישראל (שומר על קופסת ה-180 אומגה 3 ב-28.20€ ומאפס מס ל-0.00€)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <span class="badge badge-green" data-he="✓ הוזמן ב-16.10.2026: חבילה 1 מתוך 2 (59.24€ עם OCT26APP | 0$ מס + משלוח חינם)" data-en="✓ Ordered Oct 16, 2026: Package 1 of 2 (€59.24 with OCT26APP | $0 Tax + Free Shipping)">✓ הוזמן ב-16.10.2026: חבילה 1 מתוך 2 (59.24€ עם OCT26APP | 0$ מס + משלוח חינם)</span>
+          <h3 style="margin-block-start:10px;" data-he="חבילה 1 לישראל (הוזמנה ✓): אומגה 3 (180) + מגנזיום (180) + D3+K2 (60)" data-en="Package 1 to Israel (Ordered ✓): Omega-3 (180) + Magnesium (180) + D3+K2 (60)">חבילה 1 לישראל (הוזמנה ✓): אומגה 3 (180) + מגנזיום (180) + D3+K2 (60)</h3>
+          <ul class="clean-list" style="margin-block-start:10px;">
+            <li data-he="הוזמנה ביום שישי 16.10.2026 עם קוד OCT26APP (20% הנחה באפליקציה, ירד מ-74.05€ ל-59.24€)" data-en="Ordered on Friday Oct 16, 2026 with code OCT26APP (20% off in the app, dropped from €74.05 to €59.24)">הוזמנה ביום שישי 16.10.2026 עם קוד OCT26APP (20% הנחה באפליקציה, ירד מ-74.05€ ל-59.24€)</li>
+            <li data-he="59.24€ (~65.4$) נמצא מתחת לתקרת ה-75$ (0.00$ מס) ומעל 180 ש״ח (משלוח חינם 0.00$ לכתובת המשלוח)" data-en="€59.24 (~$65.40) sits safely under the $75 limit ($0.00 tax) and above 180 ILS (Free shipping $0.00)">59.24€ (~65.4$) נמצא מתחת לתקרת ה-75$ (0.00$ מס) ומעל 180 ש״ח (משלוח חינם 0.00$ לכתובת המשלוח)</li>
+            <li style="font-weight:700; color:var(--ok);" data-he="סטטוס: הוזמנה ותצא במשלוח נפרד (זמן אספקה משוער: 21-28 באוקטובר)" data-en="Status: Ordered and shipping in a separate manifest (ETA Oct 21-28)">סטטוס: הוזמנה ותצא במשלוח נפרד (זמן אספקה משוער: 21-28 באוקטובר)</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline" href="https://il.iherb.com/tr/cb?pcodes=NOW-01662qty1_NOW-01289qty1_NOW-00384qty1&amp;pcode=OCT26APP" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">✓</span> <span data-he="חבילה 1 הוזמנה (59.24€ | 0$ מס + משלוח חינם)" data-en="Package 1 Ordered (€59.24 | $0 Tax + Free Shipping)">חבילה 1 הוזמנה (59.24€ | 0$ מס + משלוח חינם)</span>
+        </a>
+      </div>
+
+      <div class="card card-recommended">
+        <div>
+          <span class="badge badge-purple" data-he="מוכן בסל: חבילה 2 ב-58.89$ באנדרואיד עם OCT26APP! להזמין ביום שני 19.10 בין 12:45 ל-16:30 (תזכורת אוטומטית הוגדרה)" data-en="Loaded in Cart: Package 2 at $58.89 on Android with OCT26APP! Order Mon Oct 19 between 12:45-16:30 (Auto-Reminder Set)">מוכן בסל: חבילה 2 ב-58.89$ באנדרואיד עם OCT26APP! להזמין ביום שני 19.10 בין 12:45 ל-16:30 (תזכורת אוטומטית הוגדרה)</span>
+          <h3 style="margin-block-start:10px;" data-he="חבילה 2 לישראל (מוכנה בעגלה): קריאטין NOW (500g) + פסיליום (454g) + אבץ-נחושת (100) + יוד (180)" data-en="Package 2 to Israel (Ready in Cart): NOW Creatine (500g) + Psyllium (454g) + Zinc Balance (100) + Iodine (180)">חבילה 2 לישראל (מוכנה בעגלה): קריאטין NOW (500g) + פסיליום (454g) + אבץ-נחושת (100) + יוד (180)</h3>
+          <ul class="clean-list" style="margin-block-start:10px;">
+            <li data-he="אומת באנדרואיד: הקופון OCT26APP (20% הנחה) עובד שוב ומוריד את 4 המוצרים מ-73.61$ ל-58.89$ בדיוק, עם 0.00$ מסים ומשלוח חינם לכתובת המשלוח" data-en="Verified on Android: Coupon OCT26APP (20% off) works a second time, dropping the 4 items from $73.61 to $58.89 with $0.00 tax and free shipping">אומת באנדרואיד: הקופון OCT26APP (20% הנחה) עובד שוב ומוריד את 4 המוצרים מ-73.61$ ל-58.89$ בדיוק, עם 0.00$ מסים ומשלוח חינם לכתובת המשלוח</li>
+            <li style="font-weight:700; color:var(--warn);" data-he="חלון הזמן המדויק ללחיצה על Checkout: יום שני, 19 באוקטובר בין 12:45 ל-16:30 שעון דבלין (אחרי שעברו 72 שעות מחבילה 1 כדי למנוע איחוד חבילות במכס, ולפני שהקופון OCT26APP פג ב-18:00 שעון דבלין). תזכורת אוטומטית למייל ולצ׳אט הוגדרה ל-12:45!" data-en="Exact Checkout Window: Monday, Oct 19 between 12:45 and 16:30 Dublin time (72h after Package 1 to prevent Israeli customs aggregation, and before OCT26APP expires at 18:00 Dublin time). Automatic email & chat reminder set for 12:45!">חלון הזמן המדויק ללחיצה על Checkout: יום שני, 19 באוקטובר בין 12:45 ל-16:30 שעון דבלין (אחרי שעברו 72 שעות מחבילה 1 כדי למנוע איחוד חבילות במכס, ולפני שהקופון OCT26APP פג ב-18:00 שעון דבלין). תזכורת אוטומטית למייל ולצ׳אט הוגדרה ל-12:45!</li>
+            <li data-he="טיפ ביטוח אפס-סיכון במכס: אם תרשום בשדה שם המקבל והטלפון של חבילה 2 שם של בן משפחה באותה כתובת (כתובת המשלוח), המכס מתייחס לזה כיבואן נפרד עם 0% סיכוי לאיחוד חבילות" data-en="Zero-risk customs tip: Put a family member's name and phone number on the delivery label at the same address so customs treats it as a separate importer with 0% chance of aggregation">טיפ ביטוח אפס-סיכון במכס: אם תרשום בשדה שם המקבל והטלפון של חבילה 2 שם של בן משפחה באותה כתובת (כתובת המשלוח), המכס מתייחס לזה כיבואן נפרד עם 0% סיכוי לאיחוד חבילות</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="https://il.iherb.com/tr/cb?pcodes=NOW-05981qty1_JRW-13008qty1_NOW-01452qty1_NOW-02038qty1&amp;pcode=OCT26APP" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">📦</span> <span data-he="פתח עגלה לחבילה 2 כולל הקריאטין (58.89$ באנדרואיד | 0$ מס + משלוח חינם)" data-en="Open Package 2 Cart Including Creatine ($58.89 on Android | $0 Tax + Free Shipping)">פתח עגלה לחבילה 2 כולל הקריאטין (58.89$ באנדרואיד | 0$ מס + משלוח חינם)</span>
+        </a>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-he="📋 2. דירוג 4 תוספי הליבה והקשר לבדיקות הדם שלך" data-en="📋 2. The 4 Core Supplements & Your Lab Results">📋 2. דירוג 4 תוספי הליבה והקשר לבדיקות הדם שלך</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-he="עדיפות" data-en="Priority">עדיפות</th>
+            <th data-he="תוסף ומוצר מומלץ" data-en="Supplement & Product">תוסף ומוצר מומלץ</th>
+            <th data-he="מה עלה בבדיקות הדם ובתזונה שלך" data-en="Lab & Diet Finding">מה עלה בבדיקות הדם ובתזונה שלך</th>
+            <th data-he="איך ומתי לקחת" data-en="How & When to Take">איך ומתי לקחת</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-green" data-he="1. חובה" data-en="1. Essential">1. חובה</span></td>
+            <td>
+              <strong>ויטמין D3 (5,000 IU) + K2 (MK-7)</strong><br>
+              <a href="https://il.iherb.com/pr/now-foods-mega-d-3-mk-7-125-mcg-180-mcg-60-capsules/79865" target="_blank" rel="noopener noreferrer">NOW Mega D-3 &amp; MK-7 (NOW-00384)</a> |
+              <a href="https://il.iherb.com/pr/sports-research-d3-k2-plant-based-125-mcg-100-mcg-60-veggie-softgels/72037" target="_blank" rel="noopener noreferrer">Sports Research D3+K2 (SRE-01134, iTested)</a>
+            </td>
+            <td data-he="ויטמין D גבולי-נמוך (54.2 nmol/L) עוד מהקיץ, ובדבלין אין קרינת שמש בחורף. התוספת של K2 (MenaQ7) קריטית בגלל המסתם הדו-עלי בלב כדי לנתב סידן לעצמות ולמנוע שקיעת סידן במסתם." data-en="Borderline-low Vitamin D (54.2 nmol/L) plus Dublin winter. K2 (MK-7) is essential with a bicuspid aortic valve to direct calcium to bones instead of valve tissue.">ויטמין D גבולי-נמוך (54.2 nmol/L) עוד מהקיץ, ובדבלין אין קרינת שמש בחורף. התוספת של K2 (MenaQ7) קריטית בגלל המסתם הדו-עלי בלב כדי לנתב סידן לעצמות ולמנוע שקיעת סידן במסתם.</td>
+            <td data-he="כמוסה אחת כל יומיים (ראשון, שלישי, חמישי, שבת = ממוצע 2,500 IU ליום) בצהריים יחד עם הארוחה שמכילה את החלמון או הפרגית." data-en="1 capsule every 2 days with your lunch containing egg yolk or chicken thigh.">כמוסה אחת כל יומיים (ראשון, שלישי, חמישי, שבת = ממוצע 2,500 IU ליום) בצהריים יחד עם הארוחה שמכילה את החלמון או הפרגית.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-green" data-he="1. חובה" data-en="1. Essential">1. חובה</span></td>
+            <td>
+              <strong>אומגה 3 מרוכזת (500 EPA / 250 DHA לכמוסה)</strong><br>
+              <a href="https://ie.iherb.com/pr/now-foods-ultra-omega-3-500-epa-250-dha-180-fish-softgels/8305" target="_blank" rel="noopener noreferrer">NOW Foods Ultra Omega-3 (180 Softgels, ConsumerLab Approved)</a>
+            </td>
+            <td data-he="אתה לא אוכל דגים כלל (וצ׳יה מומרת בגוף בפחות מ-5%). אומגה 3 חיונית להגנה על המסתם הדו-עלי, איזון פרופיל השומנים והפחתת דלקתיות בצוואר." data-en="Zero fish intake in diet (chia ALA converts at <5%). Essential for cardiovascular/valve support and neck inflammation.">אתה לא אוכל דגים כלל (וצ׳יה מומרת בגוף בפחות מ-5%). אומגה 3 חיונית להגנה על המסתם הדו-עלי, איזון פרופיל השומנים והפחתת דלקתיות בצוואר.</td>
+            <td data-he="2 כמוסות כל יום בצהריים עם האוכל (מספק 1,000 מ״ג EPA ו-500 מ״ג DHA ביום)." data-en="2 softgels daily at lunch with food (provides 1,000 mg EPA + 500 mg DHA/day).">2 כמוסות כל יום בצהריים עם האוכל (מספק 1,000 מ״ג EPA ו-500 מ״ג DHA ביום).</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-green" data-he="1. חובה" data-en="1. Essential">1. חובה</span></td>
+            <td>
+              <strong>סיבי פסיליום (7 גרם סיבים מסיסים ל-2 כפות)</strong><br>
+              <a href="https://ie.iherb.com/pr/now-foods-whole-psyllium-husks-16-oz-454-g/37841" target="_blank" rel="noopener noreferrer">NOW Foods Whole Psyllium Husks (454g, UL cGMP)</a>
+            </td>
+            <td data-he="הכולסטרול הרע שלך גבוה (LDL 3.8 ו-Non-HDL 4.2). סיבים מסיסים סופחים חומצות מרה במעי ומורידים LDL ב-10% עד 15% באופן טבעי, ומוסיפים שובע שמסייע לירידה בשומן במותניים." data-en="Elevated LDL (3.8) and Non-HDL (4.2). Soluble fiber binds bile acids in the gut and lowers LDL by 10%-15% while increasing satiety.">הכולסטרול הרע שלך גבוה (LDL 3.8 ו-Non-HDL 4.2). סיבים מסיסים סופחים חומצות מרה במעי ומורידים LDL ב-10% עד 15% באופן טבעי, ומוסיפים שובע שמסייע לירידה בשומן במותניים.</td>
+            <td data-he="כף שטוחה (5 גרם) בכוס מים גדולה (300 מ״ל) 15 דקות לפני ארוחת הערב, ולשתות מיד. חובה מרווח של שעתיים מתרופות ומתוספים." data-en="1 level tbsp (5g) in 300ml water 15 min before dinner, spaced at least 2 hours from medications/supplements.">כף שטוחה (5 גרם) בכוס מים גדולה (300 מ״ל) 15 דקות לפני ארוחת הערב, ולשתות מיד. חובה מרווח של שעתיים מתרופות ומתוספים.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-blue" data-he="2. מומלץ מאוד" data-en="2. Highly Recommended">2. מומלץ מאוד</span></td>
+            <td>
+              <strong>אבץ-נחושת (15:1) + מגנזיום גליצינאט + יוד מדוד</strong><br>
+              <a href="https://ie.iherb.com/pr/jarrow-formulas-zinc-balance-15-mg-100-veggie-caps/278" target="_blank" rel="noopener noreferrer">Jarrow Zinc Balance (NSF cGMP)</a> +
+              <a href="https://il.iherb.com/pr/now-foods-magnesium-glycinate-180-tablets/88819" target="_blank" rel="noopener noreferrer">NOW Magnesium Glycinate (Albion TRAACS, 180 Tabs)</a> +
+              <a href="https://il.iherb.com/pr/now-foods-potassium-plus-iodine-180-tablets/767" target="_blank" rel="noopener noreferrer">NOW Potassium Plus Iodine (225 mcg)</a>
+            </td>
+            <td data-he="היעדר בשר אדום ואגוזים גורם למחסור באבץ ובמגנזיום שמסביר את הטסטוסטרון הנמוך (9.4) וה-SHBG הגבוה (54.3). מגנזיום גליצינאט בערב מרפה שרירים סביב הבלטים בצוואר. טבליית יוד של NOW (מוסמך cGMP + ISO 17025) פעמיים בשבוע משלימה יוד ללא מלח." data-en="No red meat or nuts leaves a gap in Zinc and Magnesium, contributing to low testosterone (9.4). NOW Magnesium Glycinate relaxes neck muscles at night, and NOW Potassium Plus Iodine twice a week covers iodine without salt.">היעדר בשר אדום ואגוזים גורם למחסור באבץ ובמגנזיום שמסביר את הטסטוסטרון הנמוך (9.4) וה-SHBG הגבוה (54.3). מגנזיום גליצינאט בערב מרפה שרירים סביב הבלטים בצוואר. טבליית יוד של NOW (מוסמך cGMP + ISO 17025) פעמיים בשבוע משלימה יוד ללא מלח.</td>
+            <td data-he="אבץ: כמוסה אחת כל יום עם ארוחת צהריים. יוד: טבליה אחת פעמיים בשבוע (שני וחמישי) בצהריים. מגנזיום: 2 טבליות (200 מ״ג אלמנטלי) חצי שעה לפני השינה." data-en="Zinc: 1 cap daily with lunch. Iodine: 1 tablet twice a week (Mon & Thu) at lunch. Magnesium: 2 tablets (200mg elemental) 30 min before bed.">אבץ: כמוסה אחת כל יום עם ארוחת צהריים. יוד: טבליה אחת פעמיים בשבוע (שני וחמישי) בצהריים. מגנזיום: 2 טבליות (200 מ״ג אלמנטלי) חצי שעה לפני השינה.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title" data-he="🚫 4. מה לסנן החוצה ולא לקנות (מותאם לתרופות ולבדיקות שלך)" data-en="🚫 4. What NOT to Buy (Filtered by Your Meds & Labs)">🚫 4. מה לסנן החוצה ולא לקנות (מותאם לתרופות ולבדיקות שלך)</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-red" data-he="התנגשות עם סרטלין" data-en="Sertraline Interaction">התנגשות עם סרטלין</span>
+        <h3 data-he="ללא 5-HTP, פרע או אשווגנדה" data-en="No 5-HTP, St. John's Wort, or Ashwagandha">ללא 5-HTP, פרע או אשווגנדה</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="תוספי מצב רוח ובוסטרים צמחיים עלולים לגרום לתסמונת סרוטונין או להתנגש עם סרטלין (SSRI)." data-en="Serotonergic herbs and adaptogens risk serotonin syndrome or SSRI interactions.">תוספי מצב רוח ובוסטרים צמחיים עלולים לגרום לתסמונת סרוטונין או להתנגש עם סרטלין (SSRI).</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-amber" data-he="תקין בבדיקות הדם" data-en="Normal in Blood Work">תקין בבדיקות הדם</span>
+        <h3 data-he="ללא ברזל בשגרה השנתית וללא כדורי ויטמין C נפרדים" data-en="No Year-Round Iron or Separate Vitamin C Pills">ללא ברזל בשגרה השנתית וללא כדורי ויטמין C נפרדים</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="מאגרי הברזל (Ferritin 60.1) מצוינים ולכן לוקחים ברזל רק ל-30 יום אחרי שאיבת השומן. הקולגן והגמבה כבר מספקים 100% מהוויטמין C הנדרש, ו-B12 נלקח רק פעמיים בשבוע להשלמת תזונת חזה עוף." data-en="Your baseline Ferritin (60.1) is optimal, so Iron is taken strictly for 30 days post-lipo. CollagenUP + bell peppers already cover 100% of Vitamin C, and B12 is taken only 2x/week.">מאגרי הברזל (Ferritin 60.1) מצוינים ולכן לוקחים ברזל רק ל-30 יום אחרי שאיבת השומן. הקולגן והגמבה כבר מספקים 100% מהוויטמין C הנדרש, ו-B12 נלקח רק פעמיים בשבוע להשלמת תזונת חזה עוף.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-purple" data-he="שתי התאמות תזונה קלות" data-en="Two Easy Diet Tweaks">שתי התאמות תזונה קלות</span>
+        <h3 data-he="ויתור על האספרסו + הוספת שומן בריא" data-en="Skip Unfiltered Espresso + Add Healthy Fat">ויתור על האספרסו + הוספת שומן בריא</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="אספרסו מכיל Cafestol שמעלה LDL (אם אתה לא נהנה ממנו, עדיף להפסיק). הוסף כף שמן זית או חופן אגוזי מלך ביום כדי לתמוך בטסטוסטרון וב-HDL." data-en="Unfiltered espresso contains Cafestol which raises LDL. Adding 1 tbsp olive oil or walnuts daily supports testosterone without causing fat gain.">אספרסו מכיל Cafestol שמעלה LDL (אם אתה לא נהנה ממנו, עדיף להפסיק). הוסף כף שמן זית או חופן אגוזי מלך ביום כדי לתמוך בטסטוסטרון וב-HDL.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-he="🔍 5. מה לגבי יוד, אומגה 3-6-9, CoQ10 ותוספים נוספים?" data-en="🔍 5. What About Iodine, Omega 3-6-9, CoQ10 & Other Supplements?">🔍 5. מה לגבי יוד, אומגה 3-6-9, CoQ10 ותוספים נוספים?</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge badge-green" data-he="בלוטת התריס שלך מאוזנת (TSH 1.45, Free T4 11.92)" data-en="Thyroid Optimal (TSH 1.45, Free T4 11.92)">בלוטת התריס שלך מאוזנת (TSH 1.45, Free T4 11.92)</span>
+        <h3 data-he="יוד (ללא מלח וללא דגים): טבליית NOW מבוקרת פעמיים בשבוע במקום חלמון נוסף" data-en="Iodine (Zero Salt & Zero Fish): NOW cGMP Tablet 2x/Week Instead of Extra Yolk">יוד (ללא מלח וללא דגים): טבליית NOW מבוקרת פעמיים בשבוע במקום חלמון נוסף</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="בגלל ה-LDL הגבוה (3.8), עדיף להישאר עם חלמון אחד ביום ולא להוסיף כולסטרול מביצה שנייה. החלפנו את טיפות Life-flo ב-NOW Potassium Plus Iodine (קוד NOW-01452, מוסמך UL cGMP + ISO 17025): טבליה אחת פעמיים בשבוע (שני וחמישי) משלימה את היוד עם 0 קלוריות, 0 שומן ו-0 כולסטרול." data-en="Because of your elevated LDL (3.8), stick to 1 egg yolk/day and use NOW Potassium Plus Iodine (NOW-01452, UL cGMP + ISO 17025 tested): 1 tablet twice a week (Mon & Thu) covers iodine with 0 calories, 0 fat, and 0 cholesterol.">בגלל ה-LDL הגבוה (3.8), עדיף להישאר עם חלמון אחד ביום ולא להוסיף כולסטרול מביצה שנייה. החלפנו את טיפות Life-flo ב-NOW Potassium Plus Iodine (קוד NOW-01452, מוסמך UL cGMP + ISO 17025): טבליה אחת פעמיים בשבוע (שני וחמישי) משלימה את היוד עם 0 קלוריות, 0 שומן ו-0 כולסטרול.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-blue" data-he="אומגה 3 כבר בעגלה שלך" data-en="Omega-3 Already in Your Cart">אומגה 3 כבר בעגלה שלך</span>
+        <h3 data-he="אומגה 3 טהורה (בלי אומגה 6 ו-9), CoQ10 ובורון" data-en="Pure Omega-3 (Skip 3-6-9), CoQ10 & Boron">אומגה 3 טהורה (בלי אומגה 6 ו-9), CoQ10 ובורון</h3>
+        <p style="margin:0; font-size:0.9rem;" data-he="אומגה 3 (NOW Ultra) כבר כלולה כפריט חובה בעגלה שלך. אל תקנה אומגה 3-6-9 (עוף וביצים כבר עשירים באומגה 6). קואנזים CoQ10 נחוץ רק אם לוקחים סטטינים, ובורון (להורדת SHBG) שווה לשקול רק אם בבדיקה החוזרת בעוד חצי שנה ה-SHBG יישאר גבוה." data-en="Pure Omega-3 (NOW Ultra) is already in your cart. Skip Omega 3-6-9 blends. CoQ10 is only needed if taking statins, and Boron is only worth considering if SHBG stays high after 6 months.">אומגה 3 (NOW Ultra) כבר כלולה כפריט חובה בעגלה שלך. אל תקנה אומגה 3-6-9 (עוף וביצים כבר עשירים באומגה 6). קואנזים CoQ10 נחוץ רק אם לוקחים סטטינים, ובורון (להורדת SHBG) שווה לשקול רק אם בבדיקה החוזרת בעוד חצי שנה ה-SHBG יישאר גבוה.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-he="📖 6. מילון מושגים בעברית פשוטה להסרת שומן במותניים והקשר לבדיקות הדם שלך" data-en="📖 6. Plain-Language Glossary for Flank Fat Reduction & Connection to Your Labs">📖 6. מילון מושגים בעברית פשוטה להסרת שומן במותניים והקשר לבדיקות הדם שלך</h2>
+    <div class="card card-recommended" style="margin-block-end: 16px;">
+      <div>
+        <span class="badge badge-green" data-he="קישור ישיר לדף השוואת 65 המרפאות והמכשור שלך" data-en="Direct Link to Your 65-Clinic & Device Comparison Tracker">קישור ישיר לדף השוואת 65 המרפאות והמכשור שלך</span>
+        <h3 style="margin-block-start:10px;" data-he="הקשר בין שני הדפים: תזונה ותוספים לבריאות הפנימית + שאיבה ממוקדת במותניים לקו המתאר החיצוני" data-en="How Both Pages Connect: Diet & Supplements for Internal Health + Targeted Flank Lipo for Outer Contour">הקשר בין שני הדפים: תזונה ותוספים לבריאות הפנימית + שאיבה ממוקדת במותניים לקו המתאר החיצוני</h3>
+        <ul class="clean-list" style="margin-block-start:10px;">
+          <li data-he="כללי בטיחות לפני ניתוח: חובה להפסיק אומגה 3 (NOW Ultra Omega-3) 10 עד 14 ימים לפני כל שאיבת שומן (מדלל דם קלות ומגביר שטפי דם בשילוב סרטלין), ולהשתמש במשככי כאבים בטוחים לצד סרטלין (Paracetamol / Metamizole, לעולם לא Tramadol)." data-en="Pre-op safety rules: Stop Omega-3 strictly 10-14 days before any liposuction (mild blood thinner alongside Sertraline), and never take Tramadol alongside Sertraline.">כללי בטיחות לפני ניתוח: חובה להפסיק אומגה 3 (NOW Ultra Omega-3) 10 עד 14 ימים לפני כל שאיבת שומן (מדלל דם קלות ומגביר שטפי דם בשילוב סרטלין), ולהשתמש במשככי כאבים בטוחים לצד סרטלין (Paracetamol / Metamizole, לעולם לא Tramadol).</li>
+          <li data-he="יתרון ההרדמה המקומית עבורך: חוסכת אינטובציה והטיית צוואר לאחור בהרדמה כללית (שומרת על הבלטים בצוואר שלך) וחוסכת עומס הרדמה כללית על המסתם הדו-עלי בלב." data-en="Why local anaesthesia fits your profile: Avoids general anaesthesia intubation and neck hyperextension (protecting your cervical disc bulges) and avoids cardiac load on your bicuspid aortic valve.">יתרון ההרדמה המקומית עבורך: חוסכת אינטובציה והטיית צוואר לאחור בהרדמה כללית (שומרת על הבלטים בצוואר שלך) וחוסכת עומס הרדמה כללית על המסתם הדו-עלי בלב.</li>
+        </ul>
+      </div>
+      
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-he="המונח הרפואי" data-en="Medical Term">המונח הרפואי</th>
+            <th data-he="מה זה אומר בעברית פשוטה" data-en="Plain Meaning">מה זה אומר בעברית פשוטה</th>
+            <th data-he="האם מומלץ עבורך ולמה" data-en="Verdict for You">האם מומלץ עבורך ולמה</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tumescent (הרדמה מקומית מתפיחה)</strong></td>
+            <td data-he="הזרקת נוזל הרדמה מקומית (כמו אצל רופא שיניים) ישירות לשכבת השומן במותניים, כך שהאזור רדום לגמרי ואתה ער ונושם לבד בלי הרדמה כללית." data-en="Injecting numbing fluid directly into the flank fat layer so the area is completely numb while you stay awake without general anaesthesia.">הזרקת נוזל הרדמה מקומית (כמו אצל רופא שיניים) ישירות לשכבת השומן במותניים, כך שהאזור רדום לגמרי ואתה ער ונושם לבד בלי הרדמה כללית.</td>
+            <td><span class="badge badge-green" data-he="מומלץ מאוד" data-en="Highly Recommended">מומלץ מאוד</span> <span data-he="מגן על הבלטים בצוואר (בלי צינור נשימה) ועל המסתם בלב." data-en="Protects cervical discs and heart valve.">מגן על הבלטים בצוואר (בלי צינור נשימה) ועל המסתם בלב.</span></td>
+          </tr>
+          <tr>
+            <td><strong>N.I.L. / PAL (שאיבה ברטט מכני עדין)</strong></td>
+            <td data-he="צינורית דקה (3 מ״מ) שרוטטת בעדינות כדי לפרק שומן גברי צפוף במותניים ולשאוב 70%-80% ממנו החוצה, בלי לחמם או לשרוף את הרקמה." data-en="A thin 3mm vibrating cannula that gently breaks up dense male flank fat and suctions out 70%-80% without heat.">צינורית דקה (3 מ״מ) שרוטטת בעדינות כדי לפרק שומן גברי צפוף במותניים ולשאוב 70%-80% ממנו החוצה, בלי לחמם או לשרוף את הרקמה.</td>
+            <td><span class="badge badge-green" data-he="מומלץ (מקום 1)" data-en="Recommended (#1)">מומלץ (מקום 1)</span> <span data-he="יעיל מאוד לשומן סיבי במותניים ומתאים להרדמה מקומית." data-en="Ideal for fibrous male flanks under local anaesthesia.">יעיל מאוד לשומן סיבי במותניים ומתאים להרדמה מקומית.</span></td>
+          </tr>
+          <tr>
+            <td><strong>VASER (המסה בגלי אולטרסאונד)</strong></td>
+            <td data-he="שלב מקדים שבו גלי קול מרככים את השומן לפני השאיבה בצינורית." data-en="Ultrasound waves that soften fat cells right before suctioning them out.">שלב מקדים שבו גלי קול מרככים את השומן לפני השאיבה בצינורית.</td>
+            <td><span class="badge badge-green" data-he="מומלץ" data-en="Recommended">מומלץ</span> <span data-he="נותן תוצאה חלקה במותניים (כמו ב-FI Clinica ליטא או Castleknock דבלין)." data-en="Smooth contour result.">נותן תוצאה חלקה במותניים (כמו ב-FI Clinica ליטא או Castleknock דבלין).</span></td>
+          </tr>
+          <tr>
+            <td><strong>Body-Jet / WAL (שאיבה בסילון מים)</strong></td>
+            <td data-he="שטיפה עדינה של תאי השומן החוצה בעזרת מניפת מים במקום כוח מכני, מה שמפחית פגיעה בכלי דם קטנים." data-en="Gentle water-jet separation of fat cells, minimizing blood vessel trauma and bruising.">שטיפה עדינה של תאי השומן החוצה בעזרת מניפת מים במקום כוח מכני, מה שמפחית פגיעה בכלי דם קטנים.</td>
+            <td><span class="badge badge-green" data-he="מומלץ (מינימום שטפי דם)" data-en="Recommended (Least Bruising)">מומלץ (מינימום שטפי דם)</span> <span data-he="יתרון למי שנוטל סרטלין (פחות סימנים כחולים)." data-en="Great when taking Sertraline.">יתרון למי שנוטל סרטלין (פחות סימנים כחולים).</span></td>
+          </tr>
+          <tr>
+            <td><strong>Renuvion / J-Plasma (פלזמה למיצוק עור)</strong></td>
+            <td data-he="מכשיר שמחמם את תחתית העור ב-85 מעלות באמצעות גז הליום למיצוק עור מדולדל אצל אנשים שירדו עשרות קילוגרמים." data-en="Helium plasma heat device for loose hanging skin after massive weight loss.">מכשיר שמחמם את תחתית העור ב-85 מעלות באמצעות גז הליום למיצוק עור מדולדל אצל אנשים שירדו עשרות קילוגרמים.</td>
+            <td><span class="badge badge-amber" data-he="לא נחוץ עבורך" data-en="Unnecessary for You">לא נחוץ עבורך</span> <span data-he="העור שלך בגיל 42 אלסטי ומתכווץ מעצמו; מייקר ב-1,500€+ ומחייב הרדמה כללית." data-en="Your skin is elastic; adds €1,500+ and requires general anaesthesia.">העור שלך בגיל 42 אלסטי ומתכווץ מעצמו; מייקר ב-1,500€+ ומחייב הרדמה כללית.</span></td>
+          </tr>
+          <tr>
+            <td><strong>Drains (נקזים כירורגיים)</strong></td>
+            <td data-he="צינוריות פלסטיק שמשאירים תפורות בתוך העור במשך 3 עד 5 ימים אחרי הניתוח כדי לנקז נוזלים לבקבוקון חיצוני, ודורשות ביקור חוזר להוצאתן." data-en="Plastic tubes left stitched into the skin for 3-5 days after surgery to drain fluid into a bulb.">צינוריות פלסטיק שמשאירים תפורות בתוך העור במשך 3 עד 5 ימים אחרי הניתוח כדי לנקז נוזלים לבקבוקון חיצוני, ודורשות ביקור חוזר להוצאתן.</td>
+            <td><span class="badge badge-amber" data-he="להימנע בטיסה לבד" data-en="Avoid When Flying Solo">להימנע בטיסה לבד</span> <span data-he="לבחור רק מרפאות שעובדות ללא נקזים ועם תפרים נמסים (כמו FI Clinica ליטא, ABClinic או Noa)." data-en="Choose drain-free clinics with dissolvable stitches.">לבחור רק מרפאות שעובדות ללא נקזים ועם תפרים נמסים (כמו FI Clinica ליטא, ABClinic או Noa).</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 7: SURGERY PRE-HAB & RECOVERY KIT -->
+    <h2 class="section-title" data-he="💉 7. ערכת הכנה והחלמה לשאיבת שומן בינואר (אתגר הידוק העור והבצקות)" data-en="💉 7. Mid-January Liposuction Pre-Hab & Recovery Protocol">💉 7. ערכת הכנה והחלמה לשאיבת שומן בינואר (אתגר הידוק העור והבצקות)</h2>
+    <div class="card card-recommended" style="margin-block-end: 20px;">
+      <span class="badge badge-green" data-he="פרוטוקול כירורגי מותאם לאמצע ינואר באתונה" data-en="Surgical Protocol for Mid-January in Athens">פרוטוקול כירורגי מותאם לאמצע ינואר באתונה</span>
+      <h3 style="margin-block-start:10px;" data-he="חמשת תוספי הליבה להחלמה מהירה ומניעת רפיון עור" data-en="5 Core Supplements for Fast Recovery & Skin Retraction">חמשת תוספי הליבה להחלמה מהירה ומניעת רפיון עור</h3>
+      <p style="font-size:0.95rem; margin-block-start:6px;" data-he="בשאיבת שומן (VASER + MicroAire PAL), שתי נקודות התורפה הן: (1) יכולת העור להתכווץ ולהיצמד חזרה לשריר ללא שקעים, ו-(2) משך הבצקות ושטפי הדם התת-עוריים. להלן הערכה המדויקת שסוגרת את שני האתגרים הללו:" data-en="In liposuction, the two key challenges are skin retraction and prolonged subcutaneous edema. Here is the exact 5-supplement protocol:">בשאיבת שומן (VASER + MicroAire PAL), שתי נקודות התורפה הן: (1) יכולת העור להתכווץ ולהיצמד חזרה לשריר ללא שקעים, ו-(2) משך הבצקות ושטפי הדם התת-עוריים. להלן הערכה המדויקת שסוגרת את שני האתגרים הללו:</p>
+      
+      <table class="supp-table" style="margin-block-start: 14px;">
+        <thead>
+          <tr>
+            <th data-he="תוסף ומותג" data-en="Supplement & Brand">תוסף ומותג</th>
+            <th data-he="מטרה קלינית" data-en="Clinical Purpose">מטרה קלינית</th>
+            <th data-he="תזמון ומינון" data-en="Timing & Dosage">תזמון ומינון</th>
+            <th data-he="סטטוס והזמנה" data-en="Status & Link">סטטוס והזמנה</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>California Gold Nutrition CollagenUP (464g)</strong><br><small>קוד: CGN-01032</small></td>
+            <td>אספקת חומצות אמינו לעיבוי הדרמיס והגברת אלסטיות העור להיצמדות אופטימלית חזרה לשריר.</td>
+            <td>סקופ 1 ביום במים או משקה חם בבוקר (התחלה 10-12 שבועות לפני הניתוח).</td>
+            <td><span class="badge badge-green" data-he="הוזמן בחבילה א׳" data-en="Ordered in Box 1">הוזמן בחבילה א׳</span></td>
+          </tr>
+          <tr>
+            <td><strong>NOW Foods Bromelain 500mg (120 Caps)</strong><br><small>קוד: NOW-02947 (2,400 GDU)</small></td>
+            <td>אנזים פרוטאוליטי לפירוק פיברין וניקוז בצקות תת-עוריות קשות תחת חגורת הלחץ.</td>
+            <td>כמוסה 1 פעמיים ביום בין ארוחות (מתחילים 24 שעות לאחר הניתוח למשך 14 יום).</td>
+            <td><span class="badge badge-green" data-he="הוזמן בחבילה א׳" data-en="Ordered in Box 1">הוזמן בחבילה א׳</span></td>
+          </tr>
+          <tr>
+            <td><strong>Boiron Arnica Montana 30C (מארז 3 שפופרות)</strong><br><small>קוד: BOS-79724</small></td>
+            <td>מניעה מוקדמת והאצת ספיגה של שטפי דם (המטומות) מחוץ לכלי הדם.</td>
+            <td>5 כדוריות מציצה תת-לשוניות 3 פעמים ביום (מתחילים 3 ימים לפני הניתוח וממשיכים שבוע).</td>
+            <td><span class="badge badge-blue" data-he="בחבילה ב׳ (Save for later)" data-en="Box 2 (Save for later)">בחבילה ב׳ (Save for later)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Boiron Arnicare Gel (75g)</strong><br><small>קוד: BOI-00059</small></td>
+            <td>הפחתת כאב מקומי ופירוק סימנים כחולים סביב מוקדי השאיבה.</td>
+            <td>מריחה חיצונית עדינה 2-3 פעמים ביום לאחר הסרת החבישות הראשוניות (לא על חתכים פתוחים).</td>
+            <td><span class="badge badge-blue" data-he="בחבילה ב׳ (Save for later)" data-en="Box 2 (Save for later)">בחבילה ב׳ (Save for later)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Solgar Gentle Iron 25mg (90 Caps)</strong><br><small>קוד: SOL-01249 (ברזל ביסגליצינאט)</small></td>
+            <td>שיקום רמות המוגלובין וכדוריות דם אדומות לאחר אובדן נוזלים בשאיבה ללא עצירות.</td>
+            <td>כמוסה 1 ביום עם ארוחה קלה למשך 4 שבועות לאחר הניתוח (להפריד שעתיים מקפה/סידן).</td>
+            <td><span class="badge badge-blue" data-he="בחבילה ב׳ (Save for later)" data-en="Box 2 (Save for later)">בחבילה ב׳ (Save for later)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-block-start: 16px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://il.iherb.com/tr/cb?pcodes=CGN-01032qty1_NOW-02947qty1" target="_blank" rel="noopener noreferrer">
+          🛒 <span data-he="חבילה א׳ לישראל (0.39 - 0 ש״ח מכס ומשלוח חינם)" data-en="Box 1 to Israel (0.39 - 0 Tax, Free Ship)">חבילה א׳ לישראל (0.39 - 0 ש״ח מכס ומשלוח חינם)</span>
+        </a>
+        <a class="btn btn-secondary" href="https://il.iherb.com/tr/cb?pcodes=BOS-79724qty1_BOI-00059qty1_SOL-01249qty1_JRW-18001qty1_EZD-67049qty1" target="_blank" rel="noopener noreferrer">
+          🛒 <span data-he="חבילה ב׳ לישראל (שמורה לביצוע בעוד 48-72 שעות)" data-en="Box 2 to Israel (Order in 48-72h)">חבילה ב׳ לישראל (שמורה לביצוע בעוד 48-72 שעות)</span>
+        </a>
+        <a class="btn btn-secondary" href="https://ie.iherb.com/tr/cb?pcodes=CGN-01032qty1_BOS-79724qty1_BOI-00059qty1_NOW-02947qty1_SOL-01249qty1" target="_blank" rel="noopener noreferrer">
+          🇮🇪 <span data-he="טעינת כל 5 המוצרים לסל בדבלין (ie.iherb.com)" data-en="Full 5-Item Cart to Dublin (ie.iherb.com)">טעינת כל 5 המוצרים לסל בדבלין (ie.iherb.com)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 8: INSTAGRAM INFLUENCER CRITICAL AUDIT -->
+    <h2 class="section-title" data-he="🔬 8. פירוק ביקורתי: 11 תוספי משפיען האינסטגרם (עובדות מול הייפ)" data-en="🔬 8. Critical Audit: 11 Instagram Influencer Supplements (Science vs Hype)">🔬 8. פירוק ביקורתי: 11 תוספי משפיען האינסטגרם (עובדות מול הייפ)</h2>
+    <div class="grid-2" style="margin-block-end: 20px;">
+      <div class="card">
+        <span class="badge badge-green" data-he="מה שאומץ והוזמן (תוספי הליבה)" data-en="What We Kept (Core Science)">מה שאומץ והוזמן (תוספי הליבה)</span>
+        <h3 data-he="הבסיס המוכח: 100% ראיות מדעיות ללא כפילויות" data-en="Proven Core: 100% Scientific Evidence">הבסיס המוכח: 100% ראיות מדעיות ללא כפילויות</h3>
+        <ul class="clean-list" style="margin-block-start:10px;">
+          <li><strong>1. קריאטין (Creatine):</strong> שימור שריר, תפקוד מוחי וקוגניציה. יש לך ק"ג שלם בדרך.</li>
+          <li><strong>2. מגנזיום גליצינאט (Magnesium):</strong> איכות שינה, רגיעה שרירית ובריאות לבבית (BAV). יש לך 360 טבליות בדרך.</li>
+          <li><strong>3. ויטמין D3+K2:</strong> תמיכה במערכת החיסון והכוונת סידן לעצמות (קריטי בחורף של דבלין 53°N).</li>
+          <li><strong>4. אומגה 3 (Omega-3):</strong> בריאות כלי הדם ומניעת דלקת (חובה לעצור שבועיים לפני הניתוח).</li>
+          <li><strong>5. קולגן (Collagen):</strong> פפטידים ימיים לעיבוי הדרמיס והידוק העור. הוזמן כעת.</li>
+          <li><strong>6. ויטמין B12 (מתיל-קובלאמין):</strong> אומץ במתכונת חכמה (טבליית מציצה תת-לשונית פעמיים בשבוע בלבד) בגלל תזונה של חזה עוף בלבד (בשר לבן דל ב-B12).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-red" data-he="מה שנדחה (רעש שיווקי ועומס כדורים)" data-en="What Was Rejected (Pill Bloat & Gym Hype)">מה שנדחה (רעש שיווקי ועומס כדורים)</span>
+        <h3 data-he="כפילויות, עקצוצים ופאמפ מיותר למתאמן מתון" data-en="Redundancies, Itching & Useless Pump Supps">כפילויות, עקצוצים ופאמפ מיותר למתאמן מתון</h3>
+        <ul class="clean-list" style="margin-block-start:10px;">
+          <li><strong>7. גליצין (Glycine):</strong> נדחה. מנת CollagenUP כבר מכילה 3.5 גרם גליצין טבעי (33% ממשקלו). כדור נפרד הוא כפילות מוחלטת.</li>
+          <li><strong>8. בטא-אלנין (Beta-Alanine):</strong> נדחה לחלוטין. תוסף לספרינטרים באימוני קצה; גורם לעקצוצים וגרד מציק בפנים, אפס ערך לבריאות כללית.</li>
+          <li><strong>9. ל-ציטרולין (L-Citrulline):</strong> נדחה. מרחיב כלי דם זמני שנועד לתת "פאמפ" מנופח באימון משקולות כבד. מיותר למתאמן מתון.</li>
+          <li><strong>10. NAC (אנ-אצטיל ציסטאין):</strong> נדחה כעת. משפיע על צמיגות ריריות ומערכת הקרישה; אין שום הגיון להעמיס אותו חודשיים לפני ניתוח.</li>
+          <li><strong>11. טאורין (Taurine):</strong> נדחה ככדורים. מחקר העכברים מ-Science דרש מינון אנושי ענק (3-6 גרם ביום = 3-5 קפסולות ענק נוספות ביום!). אם נרצה בעתיד: אך ורק כאבקה טהורה בחצי כפית במים עם הקריאטין בבוקר (0 כדורים).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 9: PILL FATIGUE & ORGANIZATION -->
+    <h2 class="section-title" data-he="📦 9. ארגון יומי ללא שחיקה: מארז שבועי מודולרי מול שקיות פסגור" data-en="📦 9. Organization Strategy: Modular Weekly Box vs Ziplock Pouches">📦 9. ארגון יומי ללא שחיקה: מארז שבועי מודולרי מול שקיות פסגור</h2>
+    <div class="grid-2" style="margin-block-end: 20px;">
+      <div class="card">
+        <span class="badge badge-blue" data-he="לשגרה הביתית (בדבלין או בישראל)" data-en="For Home Routine (Dublin / IL)">לשגרה הביתית (בדבלין או בישראל)</span>
+        <h3 data-he="מארז שבועי מודולרי נשלף (7-Day AM/PM)" data-en="7-Day Pop-Out AM/PM Organizer">מארז שבועי מודולרי נשלף (7-Day AM/PM)</h3>
+        <p style="font-size:0.95rem;" data-he="מגש קומפקטי עם 7 קפסולות יומיות נפרדות (בוקר/ערב). פעם אחת במוצאי שבת מקדישים 3 דקות, ממלאים את השבוע ומחזירים את כל הבקבוקים לארון. ביומיום פותחים רק תא אחד, ורואים בעיניים האם לקחת. מונע שחיקה ובלאגן על השידה." data-en="A compact tray with 7 removable daily pods. Takes 3 minutes on Saturday night to fill, keeps bottles hidden, and gives immediate visual proof of adherence.">מגש קומפקטי עם 7 קפסולות יומיות נפרדות (בוקר/ערב). פעם אחת במוצאי שבת מקדישים 3 דקות, ממלאים את השבוע ומחזירים את כל הבקבוקים לארון. ביומיום פותחים רק תא אחד, ורואים בעיניים האם לקחת. מונע שחיקה ובלאגן על השידה.</p>
+        <div style="margin-block-start:10px; font-size:0.88rem; color:var(--text-muted);" data-he="חיפוש בעלי אקספרס: 7 day pill organizer removable daily compartments (עלות: ~2.50$)" data-en="AliExpress search: 7 day pill organizer removable daily compartments (~.50)">חיפוש בעלי אקספרס: <code>7 day pill organizer removable daily compartments</code> (עלות: ~2.50$)</div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple" data-he="לטיסות תיק גב וניתוח באתונה" data-en="For Backpack Trips & Athens Lipo">לטיסות תיק גב וניתוח באתונה</span>
+        <h3 data-he="שקיות פסגור ייעודיות לכדורים (Pill Pouches)" data-en="Write-On Disposable Pill Pouches">שקיות פסגור ייעודיות לכדורים (Pill Pouches)</h3>
+        <p style="font-size:0.95rem;" data-he="שקיות פוליאתילן קטנות עם פס כתיבה לבן (בוקר/ערב). נפח אפס מוחלט בתיק הגב של Ryanair או בנסיעה לאתונה. ברגע שסיימת את הכדורים של אותו יום, השקית מתכווצת או נזרקת, ולא נשאר נפח קשיח שתופס מקום מיותר." data-en="Tiny poly pouches with a write-on block. Zero volume in a Ryanair cabin bag. As days pass, volume drops to absolute zero.">שקיות פוליאתילן קטנות עם פס כתיבה לבן (בוקר/ערב). נפח אפס מוחלט בתיק הגב של Ryanair או בנסיעה לאתונה. ברגע שסיימת את הכדורים של אותו יום, השקית מתכווצת או נזרקת, ולא נשאר נפח קשיח שתופס מקום מיותר.</p>
+        <div style="margin-block-start:10px; font-size:0.88rem; color:var(--text-muted);" data-he="חיפוש בעלי אקספרס: pill pouches ziplock write on (עלות: ~1.80$ ל-100 שקיות)" data-en="AliExpress search: pill pouches ziplock write on (~.80 for 100)">חיפוש בעלי אקספרס: <code>pill pouches ziplock write on</code> (עלות: ~1.80$ ל-100 שקיות)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setTheme(theme) {
+      var t = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('supp_guide_theme', t); } catch (e) {}
+      var btnLight = document.getElementById('themeBtnLight');
+      var btnDark = document.getElementById('themeBtnDark');
+      if (btnLight) btnLight.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+      if (btnDark) btnDark.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    }
+
+    function setLanguage(lang) {
+      var l = lang === 'en' ? 'en' : 'he';
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+      try { localStorage.setItem('supp_guide_lang', l); } catch (e) {}
+      var btnHe = document.getElementById('langBtnHe');
+      var btnEn = document.getElementById('langBtnEn');
+      if (btnHe) btnHe.setAttribute('aria-pressed', l === 'he' ? 'true' : 'false');
+      if (btnEn) btnEn.setAttribute('aria-pressed', l === 'en' ? 'true' : 'false');
+      var nodes = document.querySelectorAll('[data-he][data-en]');
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].textContent = nodes[i].getAttribute(l === 'en' ? 'data-en' : 'data-he');
+      }
+    }
+    window.setLang = setLanguage;
+
+    function toggleRoutine(id) {
+      var btn = document.getElementById(id);
+      if (!btn) return;
+      var next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      try { localStorage.setItem('supp_chk_' + id, next ? '1' : '0'); } catch (e) {}
+    }
+
+    function resetDailyRoutine() {
+      ['chkSlot0', 'chkSlot1', 'chkSlot2', 'chkSlot3'].forEach(function(id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.setAttribute('aria-pressed', 'false');
+        try { localStorage.setItem('supp_chk_' + id, '0'); } catch (e) {}
+      });
+    }
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      var urlTheme = params.get('theme');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('supp_guide_theme'); } catch (e) {}
+      if (urlTheme === 'light' || urlTheme === 'day' || (!urlTheme && savedTheme === 'light')) {
+        setTheme('light');
+      } else {
+        setTheme('dark');
+      }
+
+      var urlLang = params.get('lang');
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('supp_guide_lang'); } catch (e) {}
+      if (urlLang === 'en' || (!urlLang && savedLang === 'en')) {
+        setLanguage('en');
+      } else {
+        setLanguage('he');
+      }
+
+      ['chkSlot0', 'chkSlot1', 'chkSlot2', 'chkSlot3'].forEach(function(id) {
+        try {
+          if (localStorage.getItem('supp_chk_' + id) === '1') {
+            var btn = document.getElementById(id);
+            if (btn) btn.setAttribute('aria-pressed', 'true');
+          }
+        } catch (e) {}
+      });
+
+      var d = new Date().getDay();
+      var row = document.getElementById('dayRow' + d);
+      if (row) {
+        row.style.backgroundColor = 'var(--primary-soft)';
+        row.style.fontWeight = '600';
+      }
+      var daysHe = ['ראשון (היום בצהריים: אומגה 3 + אבץ + D3+K2)', 'שני (היום בצהריים: אומגה 3 + אבץ + יוד + B12)', 'שלישי (היום בצהריים: אומגה 3 + אבץ + D3+K2)', 'רביעי (היום בצהריים: אומגה 3 + אבץ בלבד)', 'חמישי (היום בצהריים: אומגה 3 + אבץ + D3+K2 + יוד + B12)', 'שישי (היום בצהריים: אומגה 3 + אבץ בלבד)', 'שבת (היום בצהריים: אומגה 3 + אבץ + D3+K2)'];
+      var daysEn = ['Sunday (Today at Lunch: Omega-3 + Zinc + D3+K2)', 'Monday (Today at Lunch: Omega-3 + Zinc + Iodine + B12)', 'Tuesday (Today at Lunch: Omega-3 + Zinc + D3+K2)', 'Wednesday (Today at Lunch: Omega-3 + Zinc only)', 'Thursday (Today at Lunch: Omega-3 + Zinc + D3+K2 + Iodine + B12)', 'Friday (Today at Lunch: Omega-3 + Zinc only)', 'Saturday (Today at Lunch: Omega-3 + Zinc + D3+K2)'];
+      var badge = document.getElementById('todayHighlightBadge');
+      if (badge) {
+        badge.setAttribute('data-he', '📅 היום יום ' + daysHe[d]);
+        badge.setAttribute('data-en', '📅 ' + daysEn[d]);
+        badge.textContent = document.documentElement.lang === 'en' ? badge.getAttribute('data-en') : badge.getAttribute('data-he');
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'd' || e.key === 'D') {
+          var cur = document.documentElement.getAttribute('data-theme');
+          setTheme(cur === 'dark' ? 'light' : 'dark');
+        } else if (e.key === 'l' || e.key === 'L') {
+          var curLang = document.documentElement.lang;
+          setLanguage(curLang === 'en' ? 'he' : 'en');
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
+  </script>
+</body>
+</html>
