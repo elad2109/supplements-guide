@@ -448,7 +448,11 @@
     <div class="card card-recommended" style="margin-block-end: 24px;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-block-end:8px;">
         <span id="todayHighlightBadge" class="badge badge-green" data-he="📅 זיהוי אוטומטי של היום בשבוע" data-en="📅 Auto-Detected Today's Schedule">📅 זיהוי אוטומטי של היום בשבוע</span>
-        <button type="button" class="btn btn-outline" onclick="resetDailyRoutine()" data-he="🔄 איפוס סימונים ליום חדש" data-en="🔄 Reset Daily Checkmarks">🔄 איפוס סימונים ליום חדש</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="print.html" class="btn btn-outline" style="text-decoration:none;" data-he="🖨️ דף A4 להדפסה" data-en="🖨️ Printable A4">🖨️ דף A4 להדפסה</a>
+          <a href="supplements_schedule_a4.pdf" class="btn btn-outline" style="text-decoration:none;" data-he="📄 הורד PDF" data-en="📄 Download PDF">📄 הורד PDF</a>
+          <button type="button" class="btn btn-outline" onclick="resetDailyRoutine()" data-he="🔄 איפוס סימונים ליום חדש" data-en="🔄 Reset Daily Checkmarks">🔄 איפוס סימונים ליום חדש</button>
+        </div>
       </div>
 
       <div class="routine-slot">
@@ -463,8 +467,8 @@
         <button type="button" id="chkSlot1" class="check-btn" aria-pressed="false" onclick="toggleRoutine('chkSlot1')">✓</button>
         <div>
           <strong data-he="2. ארוחת צהריים (חובה באמצע האוכל, הארוחה עם הביצה או שמן הזית):" data-en="2. Lunch (Must Take Mid-Meal Containing Egg Yolk or Olive Oil):">2. ארוחת צהריים (חובה באמצע האוכל, הארוחה עם הביצה או שמן הזית):</strong>
-          <div data-he="קבוע כל יום: 2 כמוסות אומגה 3 (NOW Ultra) + כמוסה 1 של אבץ-נחושת (Jarrow Zinc Balance) באמצע האוכל (לעולם לא על בטן ריקה כדי למנוע בחילה)." data-en="Every day: 2 Omega-3 softgels (NOW Ultra) + 1 Zinc Balance capsule (Jarrow) mid-meal (never on an empty stomach to prevent nausea).">קבוע כל יום: 2 כמוסות אומגה 3 (NOW Ultra) + כמוסה 1 של אבץ-נחושת (Jarrow Zinc Balance) באמצע האוכל (לעולם לא על בטן ריקה כדי למנוע בחילה).</div>
-          <div id="lunchDaySpecificNote" style="margin-block-start:4px; font-weight:700; color:var(--primary);" data-he="לסירוגין לפי היום בשבוע: בימים א׳, ג׳, ה׳, ש׳ מוסיפים כמוסה 1 של ויטמין D3+K2; בימים ב׳ ו-ה׳ מוסיפים טבליה 1 של יוד בבליעה + טבליית מציצה 1 של ויטמין B12 מתחת ללשון." data-en="By weekday: On Sun, Tue, Thu, Sat add 1 Vitamin D3+K2 capsule; on Mon & Thu add 1 Iodine tablet + 1 sublingual B12 lozenge under the tongue.">לסירוגין לפי היום בשבוע: בימים א׳, ג׳, ה׳, ש׳ מוסיפים כמוסה 1 של ויטמין D3+K2; בימים ב׳ ו-ה׳ מוסיפים טבליה 1 של יוד בבליעה + טבליית מציצה 1 של ויטמין B12 מתחת ללשון.</div>
+          <div data-he="קבוע כל יום: 1–2 כמוסות אומגה 3 (NOW Ultra) באמצע האוכל עם מעט שומן." data-en="Every day: 1-2 Omega-3 softgels (NOW Ultra) mid-meal with fat.">קבוע כל יום: 1–2 כמוסות אומגה 3 (NOW Ultra) באמצע האוכל עם מעט שומן.</div>
+          <div id="lunchDaySpecificNote" style="margin-block-start:4px; font-weight:700; color:var(--primary);" data-he="איזון שבועי: בימים א׳, ג׳, ה׳, ש׳ מוסיפים D3+K2 + אבץ-נחושת + CoQ10 100mg (כולם בליעה באמצע האוכל); בימים ב׳ ו-ה׳ מוסיפים יוד (בליעה) + מציצת B12 מתחת ללשון." data-en="Weekly balance: On Sun, Tue, Thu, Sat add D3+K2 + Zinc Balance + CoQ10 100mg (mid-meal); on Mon & Thu add Iodine + sublingual B12.">איזון שבועי: בימים א׳, ג׳, ה׳, ש׳ מוסיפים D3+K2 + אבץ-נחושת + CoQ10 100mg (כולם בליעה באמצע האוכל); בימים ב׳ ו-ה׳ מוסיפים יוד (בליעה) + מציצת B12 מתחת ללשון.</div>
         </div>
       </div>
 
@@ -499,55 +503,69 @@
             <tr id="dayRow0">
               <td><strong data-he="ראשון" data-en="Sunday">ראשון</strong></td>
               <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
-              <td data-he="2 אומגה 3 + 1 אבץ + 1 ויטמין D3+K2" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2">2 אומגה 3 + 1 אבץ + <strong>1 ויטמין D3+K2</strong></td>
+              <td data-he="אומגה 3 + 1 אבץ + 1 D3+K2 + 1 CoQ10" data-en="Omega-3 + 1 Zinc + 1 D3+K2 + 1 CoQ10">אומגה 3 + <strong>1 D3+K2 + 1 CoQ10 + 1 אבץ</strong></td>
               <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
               <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
             </tr>
             <tr id="dayRow1">
               <td><strong data-he="שני" data-en="Monday">שני</strong></td>
-              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
-              <td data-he="2 אומגה 3 + 1 אבץ + 1 יוד + 1 מציצת B12" data-en="2 Omega-3 + 1 Zinc + 1 Iodine + 1 B12">2 אומגה 3 + 1 אבץ + <strong>1 יוד + 1 מציצת B12</strong></td>
+              <td data-he="תרופות + 5ג׳ קריאטין" data-en="Meds + 5g Creatine">תרופות + 5ג׳ קריאטין</td>
+              <td data-he="אומגה 3 + 1 יוד + 1 מציצת B12" data-en="Omega-3 + 1 Iodine + 1 B12">אומגה 3 + <strong>1 יוד + 1 מציצת B12</strong></td>
               <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
-              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+              <td data-he="מגנזיום (אופציונלי)" data-en="Magnesium (optional)">מגנזיום (אופציונלי)</td>
             </tr>
             <tr id="dayRow2">
               <td><strong data-he="שלישי" data-en="Tuesday">שלישי</strong></td>
               <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
-              <td data-he="2 אומגה 3 + 1 אבץ + 1 ויטמין D3+K2" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2">2 אומגה 3 + 1 אבץ + <strong>1 ויטמין D3+K2</strong></td>
+              <td data-he="אומגה 3 + 1 אבץ + 1 D3+K2 + 1 CoQ10" data-en="Omega-3 + 1 Zinc + 1 D3+K2 + 1 CoQ10">אומגה 3 + <strong>1 D3+K2 + 1 CoQ10 + 1 אבץ</strong></td>
               <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
               <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
             </tr>
             <tr id="dayRow3">
               <td><strong data-he="רביעי" data-en="Wednesday">רביעי</strong></td>
-              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
-              <td data-he="2 אומגה 3 + 1 אבץ (יום מנוחה מ-D3, יוד ו-B12)" data-en="2 Omega-3 + 1 Zinc">2 אומגה 3 + 1 אבץ (ללא D3, יוד ו-B12)</td>
+              <td data-he="תרופות + 5ג׳ קריאטין" data-en="Meds + 5g Creatine">תרופות + 5ג׳ קריאטין</td>
+              <td data-he="אומגה 3 (יום מנוחה)" data-en="Omega-3 (rest day)">אומגה 3 (יום מנוחה)</td>
               <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
-              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+              <td data-he="מגנזיום (אופציונלי)" data-en="Magnesium (optional)">מגנזיום (אופציונלי)</td>
             </tr>
             <tr id="dayRow4">
               <td><strong data-he="חמישי" data-en="Thursday">חמישי</strong></td>
               <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
-              <td data-he="2 אומגה 3 + 1 אבץ + 1 D3+K2 + 1 יוד + 1 B12" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2 + 1 Iodine + 1 B12">2 אומגה 3 + 1 אבץ + <strong>1 D3+K2 + 1 יוד + 1 B12</strong></td>
+              <td data-he="אומגה 3 + 1 אבץ + 1 D3+K2 + 1 CoQ10 + 1 יוד + 1 B12" data-en="Omega-3 + 1 Zinc + 1 D3+K2 + 1 CoQ10 + 1 Iodine + 1 B12">אומגה 3 + <strong>1 D3+K2 + 1 CoQ10 + 1 אבץ + 1 יוד + 1 B12</strong></td>
               <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
               <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
             </tr>
             <tr id="dayRow5">
               <td><strong data-he="שישי" data-en="Friday">שישי</strong></td>
-              <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
-              <td data-he="2 אומגה 3 + 1 אבץ (יום מנוחה מ-D3, יוד ו-B12)" data-en="2 Omega-3 + 1 Zinc">2 אומגה 3 + 1 אבץ (ללא D3, יוד ו-B12)</td>
+              <td data-he="תרופות + 5ג׳ קריאטין" data-en="Meds + 5g Creatine">תרופות + 5ג׳ קריאטין</td>
+              <td data-he="אומגה 3 (יום מנוחה)" data-en="Omega-3 (rest day)">אומגה 3 (יום מנוחה)</td>
               <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
-              <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
+              <td data-he="מגנזיום (אופציונלי)" data-en="Magnesium (optional)">מגנזיום (אופציונלי)</td>
             </tr>
             <tr id="dayRow6">
               <td><strong data-he="שבת" data-en="Saturday">שבת</strong></td>
               <td data-he="תרופות + 5ג׳ קריאטין + 10ג׳ קולגן" data-en="Meds + 5g Creatine + 10g Collagen">תרופות + 5ג׳ קריאטין + 10ג׳ קולגן</td>
-              <td data-he="2 אומגה 3 + 1 אבץ + 1 ויטמין D3+K2" data-en="2 Omega-3 + 1 Zinc + 1 D3+K2">2 אומגה 3 + 1 אבץ + <strong>1 ויטמין D3+K2</strong></td>
+              <td data-he="אומגה 3 + 1 אבץ + 1 D3+K2 + 1 CoQ10" data-en="Omega-3 + 1 Zinc + 1 D3+K2 + 1 CoQ10">אומגה 3 + <strong>1 D3+K2 + 1 CoQ10 + 1 אבץ</strong></td>
               <td data-he="כף פסיליום בכוס מים" data-en="1 tbsp Psyllium">כף פסיליום בכוס מים</td>
               <td data-he="2 מגנזיום גליצינאט" data-en="2 Magnesium">2 מגנזיום גליצינאט</td>
             </tr>
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div class="card" style="margin-block-end: 24px; border-inline-start: 4px solid #dc2626;">
+      <h3 style="margin-block-start:0; color:#dc2626;" data-he="🛑 ציר זמן מלא לניתוח 12 בינואר 2027 (מסונכרן ליומן האישי)" data-en="🛑 Full Jan 12, 2027 Surgery Timeline (Synced to Personal Calendar)">🛑 ציר זמן מלא לניתוח 12 בינואר 2027 (מסונכרן ליומן האישי)</h3>
+      <ul style="margin:0; padding-inline-start:20px; font-size:0.92rem; line-height:1.6;">
+        <li><strong>29 בדצמבר (14 יום לפני):</strong> לעצור <strong>אומגה 3</strong>.</li>
+        <li><strong>5 בינואר (7 ימים לפני):</strong> לעצור <strong>קריאטין, D3+K2, CoQ10, אבץ-נחושת, יוד, B12, מגנזיום ופסיליום</strong>. תרופות קבועות (סרטלין ופינסטריד) ממשיכים כרגיל.</li>
+        <li><strong>9 בינואר (3 ימים לפני):</strong> להתחיל <strong>ארניקה 30C</strong> מתחת ללשון (ועד שבוע אחרי הניתוח).</li>
+        <li><strong>11 בינואר (יום לפני):</strong> לעצור <strong>קולגן</strong> + צום לפי הנחיות המרדים.</li>
+        <li><strong>13 בינואר (יום אחרי):</strong> להתחיל <strong>ברומלין 500mg</strong> (פעמיים ביום על בטן ריקה ל-14 יום: בוקר לפני אוכל וקולגן + לפני שינה עם מגנזיום שעתיים אחרי ערב) + <strong>ברזל עדין 36mg</strong> (כמוסה ביום עם אוכל ל-30 יום) + חזרה לקולגן (מופרד מהברומלין). משחת ארניקה רק על שטפי דם סגורים.</li>
+        <li><strong>19 בינואר (שבוע אחרי):</strong> לעצור <strong>ארניקה 30C</strong>; לחזור למגנזיום, D3+K2, CoQ10, קריאטין, פסיליום, יוד, B12 ואבץ-נחושת (להפריד אבץ לפחות שעתיים מהברזל).</li>
+        <li><strong>27 בינואר (14 יום אחרי):</strong> לעצור <strong>ברומלין</strong>; לחזור ל<strong>אומגה 3</strong>.</li>
+        <li><strong>12 בפברואר (30 יום אחרי):</strong> לעצור <strong>ברזל עדין</strong> ולחזור לשגרה השנתית.</li>
+      </ul>
     </div>
 
     <h2 class="section-title" data-he="🛡️ 1ב. מדריך נטילה מלא ובטיחות מול המזון שלך (מתי, כמה, אוכל מול בטן ריקה, והאם יש סכנת עודף)" data-en="🛡️ 1B. Complete Intake & Food-Overlap Safety Guide (When, How Much, Food Rules & Overdose Check)">🛡️ 1ב. מדריך נטילה מלא ובטיחות מול המזון שלך (מתי, כמה, אוכל מול בטן ריקה, והאם יש סכנת עודף)</h2>

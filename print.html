@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>לוח תוספי תזונה להדפסה — אלעד</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Rubik", Arial, sans-serif;
+      color: #111827;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.4;
+      font-size: 13px;
+    }
+    .sheet {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #1e3a8a;
+    }
+    .header .sub {
+      font-size: 11.5px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .print-btn {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+    h2 {
+      font-size: 14.5px;
+      color: #1e3a8a;
+      margin: 12px 0 6px;
+      border-right: 4px solid #1e3a8a;
+      padding-right: 8px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #f9fafb;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #111827;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e3a8a;
+    }
+    .badge-warn {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .card ul {
+      margin: 0;
+      padding-right: 16px;
+      font-size: 12px;
+    }
+    .card li {
+      margin-bottom: 2px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      text-align: right;
+    }
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .day-col {
+      font-weight: 700;
+      width: 68px;
+      background: #f1f5f9 !important;
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+      margin-left: 3px;
+    }
+    .pill-d { background: #fef3c7; color: #92400e; }
+    .pill-i { background: #dcfce7; color: #166534; }
+    .pill-b { background: #fce7f3; color: #9d174d; }
+    .pill-q { background: #e0f2fe; color: #075985; }
+    .pill-none { color: #9ca3af; font-weight: 400; }
+    .box-warn {
+      border: 1.5px solid #dc2626;
+      background: #fef2f2;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 8px;
+    }
+    .box-warn h3 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: #991b1b;
+    }
+    .box-warn ul {
+      margin: 0;
+      padding-right: 16px;
+      font-size: 11.8px;
+    }
+    .box-warn li {
+      margin-bottom: 2px;
+    }
+    .footer {
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 6px;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .print-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div>
+        <h1>💊 לוח תוספי תזונה יומי ושבועי — אלעד</h1>
+        <div class="sub">מותאם ל-BAV, סרטלין 50 מ״ג, פינסטריד 1 מ״ג ולבדיקות הדם (LDL 3.8 | ויטמין D 54.2 | פריטין 60.1)</div>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ הדפס דף A4</button>
+    </div>
+
+    <h2>1. ארבע התחנות ביום (שגרה קבועה)</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-title">
+          <span>🌅 1. בוקר (למשל 08:00)</span>
+          <span class="badge">מים גדולים</span>
+        </div>
+        <ul>
+          <li><strong>תרופות קבועות:</strong> סרטלין 50 מ״ג + פינסטריד 1 מ״ג (בליעה).</li>
+          <li><strong>קריאטין (NOW):</strong> כפית שטוחה (5g) בכוס מים 300–400 מ״ל.</li>
+          <li><strong>קולגן (CollagenUP):</strong> כף מדידה (10g) באותה כוס (דצמבר–מרץ).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>☀️ 2. ארוחת צהריים (למשל 13:00)</span>
+          <span class="badge badge-warn">באמצע האוכל</span>
+        </div>
+        <ul>
+          <li><strong>אומגה 3 (NOW Ultra):</strong> 1–2 כמוסות (בליעה; יומי או 4 ימים בשבוע; חובה עם שומן).</li>
+          <li><strong>חבילת א׳, ג׳, ה׳, ש׳:</strong> D3+K2 + אבץ-נחושת + <strong>CoQ10 100mg</strong> (בליעה באמצע האוכל).</li>
+          <li><strong>צמד ב׳, ה׳:</strong> יוד (בליעה) + <strong>B12 (מציצה/לעיסה)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🌇 3. לפני ערב (למשל 19:00)</span>
+          <span class="badge badge-warn">הפרדה של שעתיים</span>
+        </div>
+        <ul>
+          <li><strong>פסיליום (NOW):</strong> כף שטוחה (5g) ב-300 מ״ל מים <strong>קרים</strong>.</li>
+          <li>לערבב 5 שניות ולשתות מיד לפני שמסמיך + עוד חצי כוס מים אחרי.</li>
+          <li><strong>חוק ברזל:</strong> להפריד לפחות שעתיים מכל כדור או תוסף.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🌙 4. לפני שינה (למשל 22:30)</span>
+          <span class="badge">שעתיים אחרי פסיליום</span>
+        </div>
+        <ul>
+          <li><strong>מגנזיום גליצינאט (NOW):</strong> 1–2 טבליות (100–200 מ״ג, בליעה עם מים).</li>
+          <li>מרפה שרירי צוואר ותומך בשינה עמוקה.</li>
+          <li><strong>חיצוני:</strong> רטויט 0.05% על עור יבש.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>2. לוח צהריים שבועי (התוספים שלסירוגין)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>יום</th>
+          <th>בוקר (מים)</th>
+          <th>צהריים קבוע (עם אוכל)</th>
+          <th>צהריים לסירוגין (להוסיף רק ביום הזה)</th>
+          <th>לפני ערב</th>
+          <th>לפני שינה</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="day-col">ראשון</td>
+          <td>תרופות + קריאטין + קולגן</td>
+          <td>אומגה 3</td>
+          <td><span class="pill pill-d">1 × D3+K2</span> <span class="pill pill-q">1 × CoQ10</span> <span class="pill pill-i">1 × אבץ</span></td>
+          <td>פסיליום + מים</td>
+          <td>מגנזיום</td>
+        </tr>
+        <tr>
+          <td class="day-col">שני</td>
+          <td>תרופות + קריאטין</td>
+          <td>אומגה 3</td>
+          <td><span class="pill pill-i">1 × יוד</span> <span class="pill pill-b">1 × B12 מציצה</span></td>
+          <td>פסיליום + מים</td>
+          <td>מגנזיום (אופציונלי)</td>
+        </tr>
+        <tr>
+          <td class="day-col">שלישי</td>
+          <td>תרופות + קריאטין + קולגן</td>
+          <td>אומגה 3</td>
+          <td><span class="pill pill-d">1 × D3+K2</span> <span class="pill pill-q">1 × CoQ10</span> <span class="pill pill-i">1 × אבץ</span></td>
+          <td>פסיליום + מים</td>
+          <td>מגנזיום</td>
+        </tr>
+        <tr>
+          <td class="day-col">רביעי</td>
+          <td>תרופות + קריאטין</td>
+          <td>אומגה 3</td>
+          <td><span class="pill-none">ללא תוספת</span></td>
+          <td>פסיליום + מים</td>
+          <td>מגנזיום (אופציונלי)</td>
+        </tr>
+        <tr>
+          <td class="day-col">חמישי</td>
+          <td>תרופות + קריאטין + קולגן</td>
+          <td>אומגה 3</td>
+          <td><span class="pill pill-d">1 × D3+K2</span> <span class="pill pill-q">1 × CoQ10</span> <span class="pill pill-i">1 × אבץ</span> <span class="pill pill-i">1 × יוד</span> <span class="pill pill-b">1 × B12</span></td>
+          <td>פסיליום + מים</td>
+          <td>מגנזיום</td>
+        </tr>
+        <tr>
+          <td class="day-col">שישי</td>
+          <td>תרופות + קריאטין</td>
+          <td>אומגה 3</td>
+          <td><span class="pill-none">ללא תוספת</span></td>
+          <td>פסיליום + מים</td>
+          <td>מגנזיום (אופציונלי)</td>
+        </tr>
+        <tr>
+          <td class="day-col">שבת</td>
+          <td>תרופות + קריאטין + קולגן</td>
+          <td>אומגה 3</td>
+          <td><span class="pill pill-d">1 × D3+K2</span> <span class="pill pill-q">1 × CoQ10</span> <span class="pill pill-i">1 × אבץ</span></td>
+          <td>פסיליום + מים</td>
+          <td>מגנזיום</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="background: #eff6ff; border-color: #93c5fd; margin-bottom: 8px; padding: 6px 10px;">
+      <div style="font-size: 11.6px;">
+        <strong>💡 כללי ספיגה, שילובים ואופן נטילה:</strong> כל הכדורים והכמוסות הם <strong>בליעה עם מים</strong> (כולל אבץ-נחושת ו-CoQ10) ו<strong>רק B12 הוא מציצה/לעיסה</strong>; האבקות (קריאטין, קולגן, פסיליום) בערבוב במים. תוספי הצהריים לא מפריעים זה לזה. להפריד <strong>קפה, תה ומוצרי חלב</strong> שעה מאבץ (ומברזל אחרי הניתוח), ואחרי הניתוח <strong>להפריד ברזל מאבץ</strong>. אומגה 3, D3+K2 ו-CoQ10 צריכים מעט שומן בארוחה.
+      </div>
+    </div>
+
+    <div class="box-warn">
+      <h3>🛑 עצירה לפני ניתוח ינואר (12.1.2027) וערכת החלמה (לא לקחת בשגרה עכשיו)</h3>
+      <ul>
+        <li><strong>29 בדצמבר (14 יום לפני):</strong> להפסיק <strong>אומגה 3</strong> להפחתת שטפי דם.</li>
+        <li><strong>5 בינואר (7 ימים לפני):</strong> להפסיק <strong>קריאטין, D3+K2, CoQ10, אבץ, יוד, B12, מגנזיום ופסיליום</strong> (קולגן מפסיקים ב-11 בינואר; <strong>סרטלין ופינסטריד ממשיכים כרגיל</strong>).</li>
+        <li><strong>9 בינואר (3 ימים לפני):</strong> להתחיל <strong>ארניקה 30C</strong> מתחת ללשון (ועד שבוע אחרי; משחה חיצונית רק על שטפי דם, לא על חתכים).</li>
+        <li><strong>אחרי הניתוח בלבד:</strong> <strong>ברזל עדין</strong> (כמוסה ביום עם אוכל ל-30 יום — אסור בשגרה, פריטין 60.1 תקין) + <strong>ברומלין 500 mg</strong> (פעמיים ביום <strong>על בטן ריקה</strong> ל-14 יום: בוקר לפני אוכל/קולגן + לפני שינה עם מגנזיום שעתיים אחרי ערב — אסור לפני הניתוח).</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <span>טיפ לזיכרון אפסי: לסדר מראש בקופסת כדורים שבועית (א׳–ש׳) את מנות הצהריים פעם בשבוע ביום שבת.</span>
+      <span>supplements-guide/print.html</span>
+    </div>
+  </div>
+</body>
+</html>
